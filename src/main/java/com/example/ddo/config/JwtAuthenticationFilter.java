@@ -1,6 +1,7 @@
 package com.example.ddo.config;
 
 import com.example.ddo.auth.application.service.JwtService;
+import com.example.ddo.auth.domain.repository.RoleUserRepository;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -15,8 +16,10 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
-import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * JWT Authentication Filter to validate tokens on protected endpoints
@@ -26,6 +29,7 @@ import java.util.List;
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
+    private final RoleUserRepository roleUserRepository;
 
     @Override
     protected void doFilterInternal(
@@ -61,14 +65,35 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 String email = jwtService.extractEmail(jwt);
                 Long userId = jwtService.extractUserId(jwt);
                 
-                if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-                    // Create authentication token
-                    List<SimpleGrantedAuthority> authorities = Collections.singletonList(
-                            new SimpleGrantedAuthority("ROLE_USER")
-                    );
+                if (email != null && userId != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+                    // Load user roles from database and convert to authorities
+                    List<SimpleGrantedAuthority> authorities = roleUserRepository.findByUserId(userId)
+                            .stream()
+                            .map(roleUser -> new SimpleGrantedAuthority(roleUser.getRoleName()))
+                            .collect(Collectors.toList());
+                    
+                    // Log loaded authorities for debugging
+                    System.out.println("=== JWT AUTH DEBUG ===");
+                    System.out.println("User ID: " + userId);
+                    System.out.println("User Email: " + email);
+                    System.out.println("Loaded Authorities: " + authorities.stream()
+                            .map(a -> a.getAuthority())
+                            .collect(Collectors.joining(", ")));
+                    System.out.println("======================");
+                    
+                    // If no roles found, add default role
+                    if (authorities.isEmpty()) {
+                        System.out.println("WARNING: No roles found for user " + userId + ", adding ROLE_USER");
+                        authorities.add(new SimpleGrantedAuthority("ROLE_USER"));
+                    }
+                    
+                    // Create custom principal that contains userId
+                    Map<String, Object> principal = new HashMap<>();
+                    principal.put("userId", userId);
+                    principal.put("email", email);
                     
                     UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
-                            email,
+                            principal,
                             null,
                             authorities
                     );

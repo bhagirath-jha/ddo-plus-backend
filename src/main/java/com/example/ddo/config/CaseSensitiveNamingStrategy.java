@@ -40,7 +40,16 @@ public class CaseSensitiveNamingStrategy extends PhysicalNamingStrategyStandardI
         // Remove any existing quotes for comparison
         String cleanName = columnName.replace("\"", "");
         
-        return cleanName.equals("appLang") ||
+        // Check for camelCase or mixed case patterns
+        boolean hasMixedCase = !cleanName.equals(cleanName.toLowerCase()) && !cleanName.equals(cleanName.toUpperCase());
+        
+        // Check for specific patterns that indicate case-sensitive columns
+        boolean hasUnderscoreWithMixedCase = cleanName.contains("_") && hasMixedCase;
+        boolean startsWithUpperCase = cleanName.length() > 0 && Character.isUpperCase(cleanName.charAt(0));
+        boolean hasCamelCase = cleanName.matches(".*[a-z][A-Z].*");
+        
+        // Known case-sensitive columns
+        boolean knownCaseSensitive = cleanName.equals("appLang") ||
                cleanName.equals("resetToken") ||
                cleanName.equals("systemSettings") ||
                cleanName.equals("createdById") ||
@@ -51,6 +60,21 @@ public class CaseSensitiveNamingStrategy extends PhysicalNamingStrategyStandardI
                // rolesUsers table columns
                cleanName.equals("userId") ||
                cleanName.equals("roleName") ||
-               cleanName.equals("default");
+               cleanName.equals("default") ||
+               // WTT_Project table columns
+               cleanName.equals("FK_WTT_Customer_ID") ||
+               cleanName.equals("FK_WTT_BusinessUnit_ID") ||
+               cleanName.equals("FK_WTT_PaymentTerm_ID") ||
+               cleanName.equals("FK_WTT_Currency_ID") ||
+               cleanName.equals("POC_name") ||
+               cleanName.equals("POC_email") ||
+               cleanName.equals("purchaseOrder") ||
+               cleanName.equals("locationCity") ||
+               cleanName.equals("locationCountry") ||
+               cleanName.equals("projectType") ||
+               cleanName.equals("projectStatus") ||
+               cleanName.equals("isActive");
+        
+        return knownCaseSensitive || hasCamelCase || (hasUnderscoreWithMixedCase && startsWithUpperCase);
     }
 }
