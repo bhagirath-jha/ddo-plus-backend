@@ -17,6 +17,7 @@ public class LoginResponse {
     private String phone;
     private String appLang;
     private String message;
+    private String authToken; // JWT authentication token
     private List<RoleDTO> roles; // User roles from rolesUsers table
     private OffsetDateTime createdAt;
     private OffsetDateTime updatedAt;

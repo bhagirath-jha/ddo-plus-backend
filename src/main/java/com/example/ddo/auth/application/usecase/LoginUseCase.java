@@ -1,5 +1,6 @@
 package com.example.ddo.auth.application.usecase;
 
+import com.example.ddo.auth.application.service.JwtService;
 import com.example.ddo.auth.domain.entity.RoleUser;
 import com.example.ddo.auth.domain.entity.User;
 import com.example.ddo.auth.domain.repository.RoleUserRepository;
@@ -25,6 +26,7 @@ public class LoginUseCase {
     private final RoleUserRepository roleUserRepository;
     private final PasswordEncoder passwordEncoder;
     private final UserMapper userMapper;
+    private final JwtService jwtService;
 
     public LoginResponse execute(LoginRequest request) {
         // Validate input
@@ -57,6 +59,10 @@ public class LoginUseCase {
         // Map and return response
         LoginResponse response = userMapper.userToLoginResponse(user);
         response.setMessage("Login successful");
+        
+        // Generate JWT token
+        String authToken = jwtService.generateToken(user.getId(), user.getEmail());
+        response.setAuthToken(authToken);
         
         // Fetch user roles from rolesUsers table and merge with user data
         // Wrap in try-catch to handle any database errors gracefully

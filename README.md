@@ -6,7 +6,9 @@ A clean, production-ready Spring Boot REST API for user authentication following
 
 **Key Features:**
 - ✅ Login API endpoint (email + password)
-- ✅ BCrypt password encryption
+- ✅ JWT Token Authentication
+- ✅ Protected API endpoints with token validation
+- ✅ Scrypt password encryption (Node.js compatible)
 - ✅ Clean architecture with clear separation of concerns
 - ✅ SOLID principles throughout
 - ✅ PostgreSQL integration with JPA
@@ -177,8 +179,53 @@ App starts at: `http://localhost:8084`
     "phone": "+1234567890",
     "appLang": "en",
     "message": "Login successful",
+    "authToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+    "roles": [
+        {
+            "userId": 1,
+            "roleName": "admin",
+            "isDefault": true,
+            "createdAt": "2026-01-21T08:50:10.123456+00:00",
+            "updatedAt": "2026-01-21T08:50:10.123456+00:00"
+        }
+    ],
     "createdAt": "2026-01-21T08:50:10.123456+00:00",
     "updatedAt": "2026-01-21T08:50:10.123456+00:00"
+}
+```
+
+### Using the Auth Token
+
+After successful login, use the `authToken` in the `Authorization` header for protected endpoints:
+
+**Header:**
+```
+Authorization: Bearer <authToken>
+```
+
+**Example Protected Endpoint:**
+```
+GET /api/v1/protected/user-info
+Headers:
+  Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+**Success Response (200 OK):**
+```json
+{
+    "message": "This is a protected endpoint",
+    "authenticatedUser": "test@example.com",
+    "authorities": [{"authority": "ROLE_USER"}]
+}
+```
+
+**Error Response (401 Unauthorized) - Missing Token:**
+```json
+{
+    "statusCode": 401,
+    "errorType": "UNAUTHORIZED",
+    "message": "Missing or invalid Authorization header. Please provide a valid token.",
+    "path": "/api/v1/protected/user-info"
 }
 ```
 
@@ -273,11 +320,13 @@ Depend on abstractions, not concrete classes:
 
 ## 🔐 Security Features
 
-✅ **Password Encryption:** BCrypt (industry standard)
+✅ **Password Encryption:** Scrypt (Node.js compatible)
+✅ **JWT Authentication:** Token-based authentication
+✅ **Token Validation:** Automatic validation on protected endpoints
 ✅ **CSRF Protection:** Disabled for stateless API
-✅ **Stateless Sessions:** JWT-ready architecture
+✅ **Stateless Sessions:** JWT-based stateless architecture
 ✅ **Public Endpoints:** `/api/v1/auth/**` accessible without authentication
-✅ **Protected Endpoints:** All others require authentication
+✅ **Protected Endpoints:** All others require `Authorization: Bearer <token>` header
 
 ---
 

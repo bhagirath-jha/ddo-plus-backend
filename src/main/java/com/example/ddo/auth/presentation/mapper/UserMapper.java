@@ -9,6 +9,7 @@ import org.mapstruct.Mapping;
 public interface UserMapper {
     
     @Mapping(target = "message", ignore = true) // message is set manually in use case
+    @Mapping(target = "authToken", ignore = true) // authToken is generated manually in use case
     @Mapping(target = "roles", ignore = true) // roles are fetched and set manually in use case
     LoginResponse userToLoginResponse(User user);
 }
