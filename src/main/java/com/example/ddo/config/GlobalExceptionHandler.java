@@ -474,7 +474,7 @@ public class GlobalExceptionHandler {
                 .message(message)
                 .timestamp(LocalDateTime.now().format(DATE_FORMATTER))
                 .path(request.getDescription(false).replace("uri=", ""))
-                .details(Collections.singletonList("Your current authorities: [" + authoritiesInfo + "]. Required: PROJECT_VIEW for GET /api/projects"))
+                .details(Collections.singletonList("Your current authorities: [" + authoritiesInfo + "]. This endpoint requires an authority from its @PreAuthorize (e.g. PROJECT_VIEW, MASTER_VIEW, admin, root). Role names like ProjectManager are mapped to these in JwtAuthenticationFilter."))
                 .build();
 
         return new ResponseEntity<>(errorResponse, HttpStatus.FORBIDDEN);

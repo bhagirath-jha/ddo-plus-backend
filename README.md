@@ -127,7 +127,7 @@ cd d:\project\ddo-plus-backend
 .\mvnw.cmd spring-boot:run
 ```
 
-App starts at: `http://localhost:8084`
+App starts at: `http://localhost:8081`
 
 ### 4. Test in Postman
 
