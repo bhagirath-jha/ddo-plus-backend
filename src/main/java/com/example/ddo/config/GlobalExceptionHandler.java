@@ -5,6 +5,18 @@ import com.example.ddo.auth.presentation.exception.InvalidCredentialsException;
 import com.example.ddo.auth.presentation.exception.UserNotFoundException;
 import com.example.ddo.project.presentation.exception.ProjectNotFoundException;
 import com.example.ddo.project.presentation.exception.DuplicateProjectException;
+import com.example.ddo.customer.presentation.exception.CustomerNotFoundException;
+import com.example.ddo.customer.presentation.exception.DuplicateCustomerException;
+import com.example.ddo.customer.presentation.exception.CustomerInUseException;
+import com.example.ddo.businessunit.presentation.exception.BusinessUnitNotFoundException;
+import com.example.ddo.businessunit.presentation.exception.DuplicateBusinessUnitException;
+import com.example.ddo.businessunit.presentation.exception.BusinessUnitInUseException;
+import com.example.ddo.currency.presentation.exception.CurrencyNotFoundException;
+import com.example.ddo.currency.presentation.exception.DuplicateCurrencyException;
+import com.example.ddo.currency.presentation.exception.CurrencyInUseException;
+import com.example.ddo.paymentterm.presentation.exception.PaymentTermNotFoundException;
+import com.example.ddo.paymentterm.presentation.exception.DuplicatePaymentTermException;
+import com.example.ddo.paymentterm.presentation.exception.PaymentTermInUseException;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.access.AccessDeniedException;
@@ -18,6 +30,7 @@ import org.springframework.web.context.request.WebRequest;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Collections;
+import java.util.List;
 import java.util.stream.Collectors;
 
 @RestControllerAdvice
@@ -94,10 +107,36 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleDataIntegrityViolationException(
             DataIntegrityViolationException ex, WebRequest request) {
         
+        // Log the full exception for debugging
+        System.err.println("=== DATA INTEGRITY VIOLATION DEBUG ===");
+        System.err.println("Exception: " + ex.getClass().getName());
+        System.err.println("Message: " + ex.getMessage());
+        if (ex.getCause() != null) {
+            System.err.println("Cause: " + ex.getCause().getClass().getName());
+            System.err.println("Cause Message: " + ex.getCause().getMessage());
+            ex.getCause().printStackTrace();
+        }
+        ex.printStackTrace();
+        System.err.println("======================================");
+        
         String message = "Data integrity violation";
         if (ex.getMessage() != null && ex.getMessage().contains("unique constraint")) {
             message = "Duplicate entry violates unique constraint";
+        } else if (ex.getCause() != null && ex.getCause().getMessage() != null) {
+            // Include the root cause message for better debugging
+            String causeMessage = ex.getCause().getMessage();
+            if (causeMessage.contains("column") || causeMessage.contains("does not exist")) {
+                message = "Database column mismatch: " + causeMessage;
+            } else {
+                message = causeMessage;
+            }
         }
+
+        List<String> details = new java.util.ArrayList<>();
+        if (ex.getCause() != null && ex.getCause().getMessage() != null) {
+            details.add("Root cause: " + ex.getCause().getMessage());
+        }
+        details.add("Full exception: " + ex.getClass().getName());
 
         ErrorResponse errorResponse = ErrorResponse.builder()
                 .status(HttpStatus.CONFLICT.value())
@@ -105,7 +144,7 @@ public class GlobalExceptionHandler {
                 .message(message)
                 .timestamp(LocalDateTime.now().format(DATE_FORMATTER))
                 .path(request.getDescription(false).replace("uri=", ""))
-                .details(Collections.emptyList())
+                .details(details)
                 .build();
 
         return new ResponseEntity<>(errorResponse, HttpStatus.CONFLICT);
@@ -166,6 +205,234 @@ public class GlobalExceptionHandler {
                 .build();
 
         return new ResponseEntity<>(errorResponse, HttpStatus.NOT_FOUND);
+    }
+
+    /**
+     * Handle CustomerNotFoundException
+     */
+    @ExceptionHandler(CustomerNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleCustomerNotFoundException(
+            CustomerNotFoundException ex, WebRequest request) {
+        
+        ErrorResponse errorResponse = ErrorResponse.builder()
+                .status(HttpStatus.NOT_FOUND.value())
+                .error("CUSTOMER_NOT_FOUND")
+                .message(ex.getMessage())
+                .timestamp(LocalDateTime.now().format(DATE_FORMATTER))
+                .path(request.getDescription(false).replace("uri=", ""))
+                .details(Collections.emptyList())
+                .build();
+
+        return new ResponseEntity<>(errorResponse, HttpStatus.NOT_FOUND);
+    }
+
+    /**
+     * Handle DuplicateCustomerException
+     */
+    @ExceptionHandler(DuplicateCustomerException.class)
+    public ResponseEntity<ErrorResponse> handleDuplicateCustomerException(
+            DuplicateCustomerException ex, WebRequest request) {
+        
+        ErrorResponse errorResponse = ErrorResponse.builder()
+                .status(HttpStatus.CONFLICT.value())
+                .error("DUPLICATE_CUSTOMER")
+                .message(ex.getMessage())
+                .timestamp(LocalDateTime.now().format(DATE_FORMATTER))
+                .path(request.getDescription(false).replace("uri=", ""))
+                .details(Collections.emptyList())
+                .build();
+
+        return new ResponseEntity<>(errorResponse, HttpStatus.CONFLICT);
+    }
+
+    /**
+     * Handle CustomerInUseException
+     */
+    @ExceptionHandler(CustomerInUseException.class)
+    public ResponseEntity<ErrorResponse> handleCustomerInUseException(
+            CustomerInUseException ex, WebRequest request) {
+        
+        ErrorResponse errorResponse = ErrorResponse.builder()
+                .status(HttpStatus.CONFLICT.value())
+                .error("CUSTOMER_IN_USE")
+                .message(ex.getMessage())
+                .timestamp(LocalDateTime.now().format(DATE_FORMATTER))
+                .path(request.getDescription(false).replace("uri=", ""))
+                .details(Collections.emptyList())
+                .build();
+
+        return new ResponseEntity<>(errorResponse, HttpStatus.CONFLICT);
+    }
+
+    /**
+     * Handle BusinessUnitNotFoundException
+     */
+    @ExceptionHandler(BusinessUnitNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleBusinessUnitNotFoundException(
+            BusinessUnitNotFoundException ex, WebRequest request) {
+        
+        ErrorResponse errorResponse = ErrorResponse.builder()
+                .status(HttpStatus.NOT_FOUND.value())
+                .error("BUSINESS_UNIT_NOT_FOUND")
+                .message(ex.getMessage())
+                .timestamp(LocalDateTime.now().format(DATE_FORMATTER))
+                .path(request.getDescription(false).replace("uri=", ""))
+                .details(Collections.emptyList())
+                .build();
+
+        return new ResponseEntity<>(errorResponse, HttpStatus.NOT_FOUND);
+    }
+
+    /**
+     * Handle DuplicateBusinessUnitException
+     */
+    @ExceptionHandler(DuplicateBusinessUnitException.class)
+    public ResponseEntity<ErrorResponse> handleDuplicateBusinessUnitException(
+            DuplicateBusinessUnitException ex, WebRequest request) {
+        
+        ErrorResponse errorResponse = ErrorResponse.builder()
+                .status(HttpStatus.CONFLICT.value())
+                .error("DUPLICATE_BUSINESS_UNIT")
+                .message(ex.getMessage())
+                .timestamp(LocalDateTime.now().format(DATE_FORMATTER))
+                .path(request.getDescription(false).replace("uri=", ""))
+                .details(Collections.emptyList())
+                .build();
+
+        return new ResponseEntity<>(errorResponse, HttpStatus.CONFLICT);
+    }
+
+    /**
+     * Handle BusinessUnitInUseException
+     */
+    @ExceptionHandler(BusinessUnitInUseException.class)
+    public ResponseEntity<ErrorResponse> handleBusinessUnitInUseException(
+            BusinessUnitInUseException ex, WebRequest request) {
+        
+        ErrorResponse errorResponse = ErrorResponse.builder()
+                .status(HttpStatus.CONFLICT.value())
+                .error("BUSINESS_UNIT_IN_USE")
+                .message(ex.getMessage())
+                .timestamp(LocalDateTime.now().format(DATE_FORMATTER))
+                .path(request.getDescription(false).replace("uri=", ""))
+                .details(Collections.emptyList())
+                .build();
+
+        return new ResponseEntity<>(errorResponse, HttpStatus.CONFLICT);
+    }
+
+    /**
+     * Handle CurrencyNotFoundException
+     */
+    @ExceptionHandler(CurrencyNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleCurrencyNotFoundException(
+            CurrencyNotFoundException ex, WebRequest request) {
+        
+        ErrorResponse errorResponse = ErrorResponse.builder()
+                .status(HttpStatus.NOT_FOUND.value())
+                .error("CURRENCY_NOT_FOUND")
+                .message(ex.getMessage())
+                .timestamp(LocalDateTime.now().format(DATE_FORMATTER))
+                .path(request.getDescription(false).replace("uri=", ""))
+                .details(Collections.emptyList())
+                .build();
+
+        return new ResponseEntity<>(errorResponse, HttpStatus.NOT_FOUND);
+    }
+
+    /**
+     * Handle DuplicateCurrencyException
+     */
+    @ExceptionHandler(DuplicateCurrencyException.class)
+    public ResponseEntity<ErrorResponse> handleDuplicateCurrencyException(
+            DuplicateCurrencyException ex, WebRequest request) {
+        
+        ErrorResponse errorResponse = ErrorResponse.builder()
+                .status(HttpStatus.CONFLICT.value())
+                .error("DUPLICATE_CURRENCY")
+                .message(ex.getMessage())
+                .timestamp(LocalDateTime.now().format(DATE_FORMATTER))
+                .path(request.getDescription(false).replace("uri=", ""))
+                .details(Collections.emptyList())
+                .build();
+
+        return new ResponseEntity<>(errorResponse, HttpStatus.CONFLICT);
+    }
+
+    /**
+     * Handle CurrencyInUseException
+     */
+    @ExceptionHandler(CurrencyInUseException.class)
+    public ResponseEntity<ErrorResponse> handleCurrencyInUseException(
+            CurrencyInUseException ex, WebRequest request) {
+        
+        ErrorResponse errorResponse = ErrorResponse.builder()
+                .status(HttpStatus.CONFLICT.value())
+                .error("CURRENCY_IN_USE")
+                .message(ex.getMessage())
+                .timestamp(LocalDateTime.now().format(DATE_FORMATTER))
+                .path(request.getDescription(false).replace("uri=", ""))
+                .details(Collections.emptyList())
+                .build();
+
+        return new ResponseEntity<>(errorResponse, HttpStatus.CONFLICT);
+    }
+
+    /**
+     * Handle PaymentTermNotFoundException
+     */
+    @ExceptionHandler(PaymentTermNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handlePaymentTermNotFoundException(
+            PaymentTermNotFoundException ex, WebRequest request) {
+        
+        ErrorResponse errorResponse = ErrorResponse.builder()
+                .status(HttpStatus.NOT_FOUND.value())
+                .error("PAYMENT_TERM_NOT_FOUND")
+                .message(ex.getMessage())
+                .timestamp(LocalDateTime.now().format(DATE_FORMATTER))
+                .path(request.getDescription(false).replace("uri=", ""))
+                .details(Collections.emptyList())
+                .build();
+
+        return new ResponseEntity<>(errorResponse, HttpStatus.NOT_FOUND);
+    }
+
+    /**
+     * Handle DuplicatePaymentTermException
+     */
+    @ExceptionHandler(DuplicatePaymentTermException.class)
+    public ResponseEntity<ErrorResponse> handleDuplicatePaymentTermException(
+            DuplicatePaymentTermException ex, WebRequest request) {
+        
+        ErrorResponse errorResponse = ErrorResponse.builder()
+                .status(HttpStatus.CONFLICT.value())
+                .error("DUPLICATE_PAYMENT_TERM")
+                .message(ex.getMessage())
+                .timestamp(LocalDateTime.now().format(DATE_FORMATTER))
+                .path(request.getDescription(false).replace("uri=", ""))
+                .details(Collections.emptyList())
+                .build();
+
+        return new ResponseEntity<>(errorResponse, HttpStatus.CONFLICT);
+    }
+
+    /**
+     * Handle PaymentTermInUseException
+     */
+    @ExceptionHandler(PaymentTermInUseException.class)
+    public ResponseEntity<ErrorResponse> handlePaymentTermInUseException(
+            PaymentTermInUseException ex, WebRequest request) {
+        
+        ErrorResponse errorResponse = ErrorResponse.builder()
+                .status(HttpStatus.CONFLICT.value())
+                .error("PAYMENT_TERM_IN_USE")
+                .message(ex.getMessage())
+                .timestamp(LocalDateTime.now().format(DATE_FORMATTER))
+                .path(request.getDescription(false).replace("uri=", ""))
+                .details(Collections.emptyList())
+                .build();
+
+        return new ResponseEntity<>(errorResponse, HttpStatus.CONFLICT);
     }
 
     /**

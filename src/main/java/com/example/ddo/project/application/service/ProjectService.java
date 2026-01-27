@@ -1,6 +1,10 @@
 package com.example.ddo.project.application.service;
 
 import com.example.ddo.config.SecurityContextUtil;
+import com.example.ddo.customer.domain.repository.CustomerRepository;
+import com.example.ddo.businessunit.domain.repository.BusinessUnitRepository;
+import com.example.ddo.currency.domain.repository.CurrencyRepository;
+import com.example.ddo.paymentterm.domain.repository.PaymentTermRepository;
 import com.example.ddo.project.domain.entity.Project;
 import com.example.ddo.project.domain.repository.ProjectRepository;
 import com.example.ddo.project.presentation.dto.ProjectCreateRequestDTO;
@@ -24,6 +28,10 @@ import java.util.stream.Collectors;
 public class ProjectService {
 
     private final ProjectRepository projectRepository;
+    private final CustomerRepository customerRepository;
+    private final BusinessUnitRepository businessUnitRepository;
+    private final CurrencyRepository currencyRepository;
+    private final PaymentTermRepository paymentTermRepository;
     private final SecurityContextUtil securityContextUtil;
 
     /**
@@ -59,6 +67,20 @@ public class ProjectService {
             }
         }
 
+        // Validate FK references exist
+        if (!customerRepository.findById(request.getCustomerId()).isPresent()) {
+            throw new IllegalArgumentException("Customer with ID " + request.getCustomerId() + " not found");
+        }
+        if (!businessUnitRepository.findById(request.getBusinessUnitId()).isPresent()) {
+            throw new IllegalArgumentException("Business Unit with ID " + request.getBusinessUnitId() + " not found");
+        }
+        if (!currencyRepository.findById(request.getCurrencyId()).isPresent()) {
+            throw new IllegalArgumentException("Currency with ID " + request.getCurrencyId() + " not found");
+        }
+        if (!paymentTermRepository.findById(request.getPaymentTermId()).isPresent()) {
+            throw new IllegalArgumentException("Payment Term with ID " + request.getPaymentTermId() + " not found");
+        }
+
         // Get current user ID from JWT
         Long currentUserId = securityContextUtil.getCurrentUserId();
 
@@ -66,6 +88,7 @@ public class ProjectService {
         Project project = Project.builder()
                 .name(request.getName())
                 .purchaseOrder(request.getPurchaseOrder())
+                .sowEndDate(request.getSowEndDate())
                 .fkWttCustomerId(request.getCustomerId())
                 .fkWttBusinessUnitId(request.getBusinessUnitId())
                 .locationCity(request.getLocationCity())
@@ -77,6 +100,7 @@ public class ProjectService {
                 .fkWttCurrencyId(request.getCurrencyId())
                 .projectStatus(request.getProjectStatus() != null ? request.getProjectStatus() : "Active")
                 .isActive(true)
+                .isDeleted("false") // Explicitly set for clarity (also set by @PrePersist)
                 .createdById(currentUserId)
                 .updatedById(currentUserId)
                 .build();
@@ -115,12 +139,21 @@ public class ProjectService {
             }
             project.setPurchaseOrder(request.getPurchaseOrder());
         }
+        if (request.getSowEndDate() != null) {
+            project.setSowEndDate(request.getSowEndDate());
+        }
 
         // Update fields
         if (request.getCustomerId() != null) {
+            if (!customerRepository.findById(request.getCustomerId()).isPresent()) {
+                throw new IllegalArgumentException("Customer with ID " + request.getCustomerId() + " not found");
+            }
             project.setFkWttCustomerId(request.getCustomerId());
         }
         if (request.getBusinessUnitId() != null) {
+            if (!businessUnitRepository.findById(request.getBusinessUnitId()).isPresent()) {
+                throw new IllegalArgumentException("Business Unit with ID " + request.getBusinessUnitId() + " not found");
+            }
             project.setFkWttBusinessUnitId(request.getBusinessUnitId());
         }
         if (request.getLocationCity() != null) {
@@ -139,9 +172,15 @@ public class ProjectService {
             project.setProjectType(request.getProjectType());
         }
         if (request.getPaymentTermId() != null) {
+            if (!paymentTermRepository.findById(request.getPaymentTermId()).isPresent()) {
+                throw new IllegalArgumentException("Payment Term with ID " + request.getPaymentTermId() + " not found");
+            }
             project.setFkWttPaymentTermId(request.getPaymentTermId());
         }
         if (request.getCurrencyId() != null) {
+            if (!currencyRepository.findById(request.getCurrencyId()).isPresent()) {
+                throw new IllegalArgumentException("Currency with ID " + request.getCurrencyId() + " not found");
+            }
             project.setFkWttCurrencyId(request.getCurrencyId());
         }
         if (request.getProjectStatus() != null) {
@@ -174,9 +213,8 @@ public class ProjectService {
         Project project = projectRepository.findById(id)
                 .orElseThrow(() -> new ProjectNotFoundException("Project with ID " + id + " not found"));
 
-        // Soft delete: set isActive = false and projectStatus = 'Inactive'
-        project.setIsActive(false);
-        project.setProjectStatus("Inactive");
+        // Soft delete: set isDeleted = true
+        project.setIsDeleted("true");
 
         // Update audit fields
         Long currentUserId = securityContextUtil.getCurrentUserId();
@@ -194,6 +232,7 @@ public class ProjectService {
                 .id(project.getId())
                 .name(project.getName())
                 .purchaseOrder(project.getPurchaseOrder())
+                .sowEndDate(project.getSowEndDate())
                 .customerId(project.getFkWttCustomerId())
                 .businessUnitId(project.getFkWttBusinessUnitId())
                 .locationCity(project.getLocationCity())

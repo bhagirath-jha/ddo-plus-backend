@@ -27,6 +27,9 @@ public class Project {
     @Column(name = "purchaseOrder", unique = true, length = 255)
     private String purchaseOrder;
 
+    @Column(name = "sowEndDate", length = 255)
+    private String sowEndDate;
+
     @Column(name = "FK_WTT_Customer_ID", nullable = false)
     private Long fkWttCustomerId;
 
@@ -60,6 +63,9 @@ public class Project {
     @Column(name = "isActive")
     private Boolean isActive;
 
+    @Column(name = "isDeleted", length = 255)
+    private String isDeleted;
+
     @Column(name = "createdById")
     private Long createdById;
 
@@ -81,6 +87,9 @@ public class Project {
         }
         if (this.isActive == null) {
             this.isActive = true;
+        }
+        if (this.isDeleted == null || this.isDeleted.trim().isEmpty()) {
+            this.isDeleted = "false";
         }
     }
 

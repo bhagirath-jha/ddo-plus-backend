@@ -16,8 +16,13 @@ public interface ProjectRepository extends JpaRepository<Project, Long> {
 
     Optional<Project> findByPurchaseOrder(String purchaseOrder);
 
-    @Query(value = "SELECT * FROM \"WTT_Project\" p WHERE " +
-           "CAST(p.\"isActive\" AS TEXT) = 'true' AND " +
+    @Query(value = "SELECT p.id, p.name, p.\"purchaseOrder\", p.\"sowEndDate\", " +
+           "p.\"FK_WTT_Customer_ID\", p.\"FK_WTT_BusinessUnit_ID\", p.\"locationCity\", " +
+           "p.\"locationCountry\", p.\"POC_name\", p.\"POC_email\", p.\"projectType\", " +
+           "p.\"FK_WTT_PaymentTerm_ID\", p.\"FK_WTT_Currency_ID\", p.\"projectStatus\", " +
+           "p.\"isActive\", p.\"isDeleted\", p.\"createdById\", p.\"updatedById\", p.\"createdAt\", p.\"updatedAt\" " +
+           "FROM \"WTT_Project\" p WHERE " +
+           "(p.\"isDeleted\" IS NULL OR TRIM(p.\"isDeleted\") != 'true' OR UPPER(TRIM(p.\"isDeleted\")) != 'TRUE') AND " +
            "(:id IS NULL OR p.id = :id) AND " +
            "(:projectStatus IS NULL OR p.\"projectStatus\" = :projectStatus) AND " +
            "(:customerId IS NULL OR p.\"FK_WTT_Customer_ID\" = :customerId) AND " +

@@ -14,6 +14,8 @@ public class ProjectUpdateRequestDTO {
 
     private String purchaseOrder;
 
+    private String sowEndDate;
+
     private Long customerId;
 
     private Long businessUnitId;

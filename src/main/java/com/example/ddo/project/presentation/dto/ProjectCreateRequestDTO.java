@@ -17,6 +17,8 @@ public class ProjectCreateRequestDTO {
 
     private String purchaseOrder;
 
+    private String sowEndDate;
+
     @NotNull(message = "Customer ID is required")
     private Long customerId;
 

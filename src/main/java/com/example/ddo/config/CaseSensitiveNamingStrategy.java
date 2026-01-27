@@ -73,8 +73,22 @@ public class CaseSensitiveNamingStrategy extends PhysicalNamingStrategyStandardI
                cleanName.equals("locationCountry") ||
                cleanName.equals("projectType") ||
                cleanName.equals("projectStatus") ||
-               cleanName.equals("isActive");
+               cleanName.equals("isActive") ||
+               cleanName.equals("isDeleted") ||
+               cleanName.equals("sowEndDate");
         
-        return knownCaseSensitive || hasCamelCase || (hasUnderscoreWithMixedCase && startsWithUpperCase);
+        // WTT_Customer table columns
+        boolean customerColumns = cleanName.equals("POC_from_sales");
+        
+        // WTT_BusinessUnit table columns
+        boolean businessUnitColumns = cleanName.equals("BU_Owner") ||
+                                     cleanName.equals("FK_WTT_Employee_ID") ||
+                                     cleanName.equals("FK_WTT_BU_Sponsor_Employee");
+        
+        // WTT_Currency table columns
+        boolean currencyColumns = cleanName.equals("INR_Equivalent");
+        
+        return knownCaseSensitive || hasCamelCase || (hasUnderscoreWithMixedCase && startsWithUpperCase) ||
+               customerColumns || businessUnitColumns || currencyColumns;
     }
 }

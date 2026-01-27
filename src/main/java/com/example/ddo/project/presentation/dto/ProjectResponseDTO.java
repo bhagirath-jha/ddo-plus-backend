@@ -14,6 +14,7 @@ public class ProjectResponseDTO {
     private Long id;
     private String name;
     private String purchaseOrder;
+    private String sowEndDate;
     private Long customerId;
     private Long businessUnitId;
     private String locationCity;
