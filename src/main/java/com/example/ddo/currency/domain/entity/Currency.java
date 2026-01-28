@@ -34,7 +34,8 @@ public class Currency {
     @Column(name = "isActive", length = 255)
     private String isActive;
 
-    @Column(name = "isDeleted", length = 255)
+    /** Not stored in WTT_Currency – table has no isDeleted column. Kept for in-memory use only. */
+    @Transient
     private String isDeleted;
 
     @Column(name = "createdById")

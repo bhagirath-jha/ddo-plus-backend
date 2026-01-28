@@ -14,9 +14,7 @@ public interface BusinessUnitRepository extends JpaRepository<BusinessUnit, Long
 
     Optional<BusinessUnit> findByName(String name);
 
-    @Query(value = "SELECT * FROM \"WTT_BusinessUnit\" bu WHERE " +
-           "(bu.\"isDeleted\" IS NULL OR TRIM(bu.\"isDeleted\") != 'true' OR UPPER(TRIM(bu.\"isDeleted\")) != 'TRUE') AND " +
-           "(:id IS NULL OR bu.id = :id)",
+    @Query(value = "SELECT * FROM \"WTT_BusinessUnit\" bu WHERE (:id IS NULL OR bu.id = :id)",
            nativeQuery = true)
     List<BusinessUnit> findActiveBusinessUnits(@Param("id") Long id);
 
@@ -24,9 +22,7 @@ public interface BusinessUnitRepository extends JpaRepository<BusinessUnit, Long
     boolean existsByNameExcludingId(@Param("name") String name, @Param("excludeId") Long excludeId);
 
     @Query(value = "SELECT CASE WHEN COUNT(p) > 0 THEN true ELSE false END " +
-           "FROM \"WTT_Project\" p WHERE " +
-           "p.\"FK_WTT_BusinessUnit_ID\" = :businessUnitId AND " +
-           "(p.\"isDeleted\" IS NULL OR TRIM(p.\"isDeleted\") != 'true' OR UPPER(TRIM(p.\"isDeleted\")) != 'TRUE')",
+           "FROM \"WTT_Project\" p WHERE p.\"FK_WTT_BusinessUnit_ID\" = :businessUnitId",
            nativeQuery = true)
     boolean isReferencedByProjects(@Param("businessUnitId") Long businessUnitId);
 }

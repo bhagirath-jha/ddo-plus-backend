@@ -14,9 +14,7 @@ public interface CustomerRepository extends JpaRepository<Customer, Long> {
 
     Optional<Customer> findByName(String name);
 
-    @Query(value = "SELECT * FROM \"WTT_Customer\" c WHERE " +
-           "(c.\"isDeleted\" IS NULL OR TRIM(c.\"isDeleted\") != 'true' OR UPPER(TRIM(c.\"isDeleted\")) != 'TRUE') AND " +
-           "(:id IS NULL OR c.id = :id)",
+    @Query(value = "SELECT * FROM \"WTT_Customer\" c WHERE (:id IS NULL OR c.id = :id)",
            nativeQuery = true)
     List<Customer> findActiveCustomers(@Param("id") Long id);
 
@@ -24,9 +22,7 @@ public interface CustomerRepository extends JpaRepository<Customer, Long> {
     boolean existsByNameExcludingId(@Param("name") String name, @Param("excludeId") Long excludeId);
 
     @Query(value = "SELECT CASE WHEN COUNT(p) > 0 THEN true ELSE false END " +
-           "FROM \"WTT_Project\" p WHERE " +
-           "p.\"FK_WTT_Customer_ID\" = :customerId AND " +
-           "(p.\"isDeleted\" IS NULL OR TRIM(p.\"isDeleted\") != 'true' OR UPPER(TRIM(p.\"isDeleted\")) != 'TRUE')",
+           "FROM \"WTT_Project\" p WHERE p.\"FK_WTT_Customer_ID\" = :customerId",
            nativeQuery = true)
     boolean isReferencedByProjects(@Param("customerId") Long customerId);
 }

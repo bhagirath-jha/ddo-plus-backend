@@ -27,7 +27,8 @@ public class PaymentTerm {
     @Column(name = "description", length = 1000)
     private String description;
 
-    @Column(name = "isDeleted", length = 255)
+    /** Not stored in WTT_PaymentTerm – table has no isDeleted column. Kept for in-memory use only. */
+    @Transient
     private String isDeleted;
 
     @Column(name = "createdById")

@@ -36,7 +36,8 @@ public class BusinessUnit {
     @Column(name = "isActive")
     private Boolean isActive;
 
-    @Column(name = "isDeleted", length = 255)
+    /** Not stored in WTT_BusinessUnit – table has no isDeleted column. Kept for in-memory use only. */
+    @Transient
     private String isDeleted;
 
     @Column(name = "createdById")

@@ -14,9 +14,7 @@ public interface CurrencyRepository extends JpaRepository<Currency, Long> {
 
     Optional<Currency> findByName(String name);
 
-    @Query(value = "SELECT * FROM \"WTT_Currency\" c WHERE " +
-           "(c.\"isDeleted\" IS NULL OR TRIM(c.\"isDeleted\") != 'true' OR UPPER(TRIM(c.\"isDeleted\")) != 'TRUE') AND " +
-           "(:id IS NULL OR c.id = :id)",
+    @Query(value = "SELECT * FROM \"WTT_Currency\" c WHERE (:id IS NULL OR c.id = :id)",
            nativeQuery = true)
     List<Currency> findActiveCurrencies(@Param("id") Long id);
 
@@ -24,9 +22,7 @@ public interface CurrencyRepository extends JpaRepository<Currency, Long> {
     boolean existsByNameExcludingId(@Param("name") String name, @Param("excludeId") Long excludeId);
 
     @Query(value = "SELECT CASE WHEN COUNT(p) > 0 THEN true ELSE false END " +
-           "FROM \"WTT_Project\" p WHERE " +
-           "p.\"FK_WTT_Currency_ID\" = :currencyId AND " +
-           "(p.\"isDeleted\" IS NULL OR TRIM(p.\"isDeleted\") != 'true' OR UPPER(TRIM(p.\"isDeleted\")) != 'TRUE')",
+           "FROM \"WTT_Project\" p WHERE p.\"FK_WTT_Currency_ID\" = :currencyId",
            nativeQuery = true)
     boolean isReferencedByProjects(@Param("currencyId") Long currencyId);
 }
