@@ -11,10 +11,18 @@ import com.example.ddo.customer.presentation.exception.CustomerInUseException;
 import com.example.ddo.customer.presentation.exception.DuplicateCustomerException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -121,6 +129,78 @@ public class CustomerService {
 
         customerRepository.save(customer);
         log.info("Customer soft deleted successfully with ID: {}", id);
+    }
+
+    @Transactional(readOnly = true)
+    public byte[] generateImportTemplate() {
+        try (Workbook workbook = new XSSFWorkbook();
+             ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+
+            Sheet sheet = workbook.createSheet("Customers");
+            Row header = sheet.createRow(0);
+            header.createCell(0).setCellValue("Customer Name");
+            header.createCell(1).setCellValue("Description");
+            header.createCell(2).setCellValue("WTT POC from Sales");
+
+            workbook.write(out);
+            return out.toByteArray();
+        } catch (IOException e) {
+            log.error("Failed to generate customer import template", e);
+            throw new RuntimeException("Failed to generate customer import template", e);
+        }
+    }
+
+    public void importCustomers(MultipartFile file) {
+        if (file == null || file.isEmpty()) {
+            throw new IllegalArgumentException("File must not be empty");
+        }
+
+        try (Workbook workbook = new XSSFWorkbook(file.getInputStream())) {
+            Sheet sheet = workbook.getSheetAt(0);
+            int lastRowNum = sheet.getLastRowNum();
+
+            for (int i = 1; i <= lastRowNum; i++) { // start after header
+                Row row = sheet.getRow(i);
+                if (row == null) {
+                    continue;
+                }
+
+                String name = getCellString(row.getCell(0));
+                if (name == null || name.trim().isEmpty()) {
+                    // Skip rows without a name
+                    continue;
+                }
+                String description = getCellString(row.getCell(1));
+                String pocFromSales = getCellString(row.getCell(2));
+
+                CustomerCreateRequestDTO request = new CustomerCreateRequestDTO();
+                request.setName(name.trim());
+                request.setDescription(description);
+                request.setPocFromSales(pocFromSales);
+
+                // Reuse existing create logic (will enforce uniqueness, auditing, etc.)
+                createCustomer(request);
+            }
+        } catch (DuplicateCustomerException ex) {
+            // propagate business exception as-is so client gets proper 409
+            throw ex;
+        } catch (IOException e) {
+            log.error("Failed to import customers from Excel", e);
+            throw new RuntimeException("Failed to import customers from Excel", e);
+        }
+    }
+
+    private String getCellString(Cell cell) {
+        if (cell == null) {
+            return null;
+        }
+        return switch (cell.getCellType()) {
+            case STRING -> cell.getStringCellValue();
+            case NUMERIC -> String.valueOf(cell.getNumericCellValue());
+            case BOOLEAN -> String.valueOf(cell.getBooleanCellValue());
+            case FORMULA -> cell.getCellFormula();
+            default -> null;
+        };
     }
 
     private CustomerResponseDTO toResponseDTO(Customer customer) {

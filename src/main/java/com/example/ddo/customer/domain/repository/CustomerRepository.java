@@ -14,7 +14,7 @@ public interface CustomerRepository extends JpaRepository<Customer, Long> {
 
     Optional<Customer> findByName(String name);
 
-    @Query(value = "SELECT * FROM \"WTT_Customer\" c WHERE (:id IS NULL OR c.id = :id)",
+    @Query(value = "SELECT * FROM \"WTT_Customer\" c WHERE (:id IS NULL OR c.id = :id) ORDER BY c.id DESC",
            nativeQuery = true)
     List<Customer> findActiveCustomers(@Param("id") Long id);
 

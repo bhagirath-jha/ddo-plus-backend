@@ -17,6 +17,11 @@ import com.example.ddo.currency.presentation.exception.CurrencyInUseException;
 import com.example.ddo.paymentterm.presentation.exception.PaymentTermNotFoundException;
 import com.example.ddo.paymentterm.presentation.exception.DuplicatePaymentTermException;
 import com.example.ddo.paymentterm.presentation.exception.PaymentTermInUseException;
+import com.example.ddo.projectmodule.presentation.exception.SubProjectNotFoundException;
+import com.example.ddo.projectrole.presentation.exception.ProjectRoleNotFoundException;
+import com.example.ddo.projectrole.presentation.exception.DuplicateProjectRoleException;
+import com.example.ddo.resourceallocationrequest.presentation.exception.ResourceAllocationRequestNotFoundException;
+import com.example.ddo.projectresource.presentation.exception.ProjectResourceNotFoundException;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.access.AccessDeniedException;
@@ -26,6 +31,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.servlet.NoHandlerFoundException;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -398,6 +404,101 @@ public class GlobalExceptionHandler {
     }
 
     /**
+     * Handle SubProjectNotFoundException (Project Module not found)
+     */
+    @ExceptionHandler(SubProjectNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleSubProjectNotFoundException(
+            SubProjectNotFoundException ex, WebRequest request) {
+
+        ErrorResponse errorResponse = ErrorResponse.builder()
+                .status(HttpStatus.NOT_FOUND.value())
+                .error("PROJECT_MODULE_NOT_FOUND")
+                .message(ex.getMessage())
+                .timestamp(LocalDateTime.now().format(DATE_FORMATTER))
+                .path(request.getDescription(false).replace("uri=", ""))
+                .details(Collections.emptyList())
+                .build();
+
+        return new ResponseEntity<>(errorResponse, HttpStatus.NOT_FOUND);
+    }
+
+    /**
+     * Handle ProjectRoleNotFoundException
+     */
+    @ExceptionHandler(ProjectRoleNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleProjectRoleNotFoundException(
+            ProjectRoleNotFoundException ex, WebRequest request) {
+
+        ErrorResponse errorResponse = ErrorResponse.builder()
+                .status(HttpStatus.NOT_FOUND.value())
+                .error("PROJECT_ROLE_NOT_FOUND")
+                .message(ex.getMessage())
+                .timestamp(LocalDateTime.now().format(DATE_FORMATTER))
+                .path(request.getDescription(false).replace("uri=", ""))
+                .details(Collections.emptyList())
+                .build();
+
+        return new ResponseEntity<>(errorResponse, HttpStatus.NOT_FOUND);
+    }
+
+    /**
+     * Handle DuplicateProjectRoleException
+     */
+    @ExceptionHandler(DuplicateProjectRoleException.class)
+    public ResponseEntity<ErrorResponse> handleDuplicateProjectRoleException(
+            DuplicateProjectRoleException ex, WebRequest request) {
+
+        ErrorResponse errorResponse = ErrorResponse.builder()
+                .status(HttpStatus.CONFLICT.value())
+                .error("DUPLICATE_PROJECT_ROLE")
+                .message(ex.getMessage())
+                .timestamp(LocalDateTime.now().format(DATE_FORMATTER))
+                .path(request.getDescription(false).replace("uri=", ""))
+                .details(Collections.emptyList())
+                .build();
+
+        return new ResponseEntity<>(errorResponse, HttpStatus.CONFLICT);
+    }
+
+    /**
+     * Handle ResourceAllocationRequestNotFoundException
+     */
+    @ExceptionHandler(ResourceAllocationRequestNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleResourceAllocationRequestNotFoundException(
+            ResourceAllocationRequestNotFoundException ex, WebRequest request) {
+
+        ErrorResponse errorResponse = ErrorResponse.builder()
+                .status(HttpStatus.NOT_FOUND.value())
+                .error("RESOURCE_ALLOCATION_REQUEST_NOT_FOUND")
+                .message(ex.getMessage())
+                .timestamp(LocalDateTime.now().format(DATE_FORMATTER))
+                .path(request.getDescription(false).replace("uri=", ""))
+                .details(Collections.emptyList())
+                .build();
+
+        return new ResponseEntity<>(errorResponse, HttpStatus.NOT_FOUND);
+    }
+
+    /**
+     * Handle ProjectResourceNotFoundException
+     */
+    @ExceptionHandler(ProjectResourceNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleProjectResourceNotFoundException(
+            ProjectResourceNotFoundException ex, WebRequest request) {
+
+        ErrorResponse errorResponse = ErrorResponse.builder()
+                .status(HttpStatus.NOT_FOUND.value())
+                .error("PROJECT_RESOURCE_NOT_FOUND")
+                .message(ex.getMessage())
+                .timestamp(LocalDateTime.now().format(DATE_FORMATTER))
+                .path(request.getDescription(false).replace("uri=", ""))
+                .details(Collections.emptyList())
+                .build();
+
+        return new ResponseEntity<>(errorResponse, HttpStatus.NOT_FOUND);
+    }
+
+    /**
      * Handle DuplicatePaymentTermException
      */
     @ExceptionHandler(DuplicatePaymentTermException.class)
@@ -433,6 +534,27 @@ public class GlobalExceptionHandler {
                 .build();
 
         return new ResponseEntity<>(errorResponse, HttpStatus.CONFLICT);
+    }
+
+    /**
+     * Handle NoHandlerFoundException - No controller mapped for this method and path (e.g. wrong URL or method).
+     * Returns 404 with clear message instead of 500 "No static resource ...".
+     */
+    @ExceptionHandler(NoHandlerFoundException.class)
+    public ResponseEntity<ErrorResponse> handleNoHandlerFoundException(
+            NoHandlerFoundException ex, WebRequest request) {
+
+        String message = "No endpoint " + ex.getHttpMethod() + " " + ex.getRequestURL() + ".";
+        ErrorResponse errorResponse = ErrorResponse.builder()
+                .status(HttpStatus.NOT_FOUND.value())
+                .error("NOT_FOUND")
+                .message(message)
+                .timestamp(LocalDateTime.now().format(DATE_FORMATTER))
+                .path(request.getDescription(false).replace("uri=", ""))
+                .details(Collections.emptyList())
+                .build();
+
+        return new ResponseEntity<>(errorResponse, HttpStatus.NOT_FOUND);
     }
 
     /**

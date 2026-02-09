@@ -14,10 +14,19 @@ import com.example.ddo.project.presentation.exception.ProjectNotFoundException;
 import com.example.ddo.project.presentation.exception.DuplicateProjectException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.CellType;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -222,6 +231,126 @@ public class ProjectService {
 
         projectRepository.save(project);
         log.info("Project soft deleted successfully with ID: {}", id);
+    }
+
+    @Transactional(readOnly = true)
+    public byte[] generateImportTemplate() {
+        try (Workbook workbook = new XSSFWorkbook();
+             ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+
+            Sheet sheet = workbook.createSheet("Projects");
+            Row header = sheet.createRow(0);
+            header.createCell(0).setCellValue("Project Name");
+            header.createCell(1).setCellValue("Purchase Order");
+            header.createCell(2).setCellValue("SOW End Date");
+            header.createCell(3).setCellValue("Customer ID");
+            header.createCell(4).setCellValue("Business Unit ID");
+            header.createCell(5).setCellValue("Location City");
+            header.createCell(6).setCellValue("Location Country");
+            header.createCell(7).setCellValue("POC Name");
+            header.createCell(8).setCellValue("POC Email");
+            header.createCell(9).setCellValue("Project Type");
+            header.createCell(10).setCellValue("Payment Term ID");
+            header.createCell(11).setCellValue("Currency ID");
+            header.createCell(12).setCellValue("Project Status");
+
+            workbook.write(out);
+            return out.toByteArray();
+        } catch (IOException e) {
+            log.error("Failed to generate project import template", e);
+            throw new RuntimeException("Failed to generate project import template", e);
+        }
+    }
+
+    public void importProjects(MultipartFile file) {
+        if (file == null || file.isEmpty()) {
+            throw new IllegalArgumentException("File must not be empty");
+        }
+
+        try (Workbook workbook = new XSSFWorkbook(file.getInputStream())) {
+            Sheet sheet = workbook.getSheetAt(0);
+            int lastRowNum = sheet.getLastRowNum();
+
+            for (int i = 1; i <= lastRowNum; i++) {
+                Row row = sheet.getRow(i);
+                if (row == null) {
+                    continue;
+                }
+
+                String name = getCellString(row.getCell(0));
+                if (name == null || name.trim().isEmpty()) {
+                    continue;
+                }
+
+                Long customerId = getCellLong(row.getCell(3));
+                Long businessUnitId = getCellLong(row.getCell(4));
+                Long paymentTermId = getCellLong(row.getCell(10));
+                Long currencyId = getCellLong(row.getCell(11));
+                if (customerId == null || businessUnitId == null || paymentTermId == null || currencyId == null) {
+                    throw new IllegalArgumentException("Row " + (i + 1) + ": Customer ID, Business Unit ID, Payment Term ID and Currency ID are required");
+                }
+
+                ProjectCreateRequestDTO request = new ProjectCreateRequestDTO();
+                request.setName(name.trim());
+                request.setPurchaseOrder(getCellString(row.getCell(1)));
+                request.setSowEndDate(getCellString(row.getCell(2)));
+                request.setCustomerId(customerId);
+                request.setBusinessUnitId(businessUnitId);
+                request.setLocationCity(requireNonBlank(getCellString(row.getCell(5)), "Location city"));
+                request.setLocationCountry(requireNonBlank(getCellString(row.getCell(6)), "Location country"));
+                request.setPocName(requireNonBlank(getCellString(row.getCell(7)), "POC name"));
+                request.setPocEmail(requireNonBlank(getCellString(row.getCell(8)), "POC email"));
+                request.setProjectType(requireNonBlank(getCellString(row.getCell(9)), "Project type"));
+                request.setPaymentTermId(paymentTermId);
+                request.setCurrencyId(currencyId);
+                request.setProjectStatus(getCellString(row.getCell(12)));
+
+                createProject(request);
+            }
+        } catch (DuplicateProjectException ex) {
+            throw ex;
+        } catch (IOException e) {
+            log.error("Failed to import projects from Excel", e);
+            throw new RuntimeException("Failed to import projects from Excel", e);
+        }
+    }
+
+    private String getCellString(Cell cell) {
+        if (cell == null) {
+            return null;
+        }
+        return switch (cell.getCellType()) {
+            case STRING -> cell.getStringCellValue();
+            case NUMERIC -> String.valueOf(cell.getNumericCellValue());
+            case BOOLEAN -> String.valueOf(cell.getBooleanCellValue());
+            case FORMULA -> cell.getCellFormula();
+            default -> null;
+        };
+    }
+
+    private Long getCellLong(Cell cell) {
+        if (cell == null) {
+            return null;
+        }
+        if (cell.getCellType() == CellType.NUMERIC) {
+            return (long) cell.getNumericCellValue();
+        }
+        String s = getCellString(cell);
+        if (s == null || s.trim().isEmpty()) {
+            return null;
+        }
+        try {
+            return Long.parseLong(s.trim().replaceFirst("\\.0$", ""));
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    private String requireNonBlank(String value, String field) {
+        if (value != null && !value.trim().isEmpty()) {
+            return value.trim();
+        }
+        throw new IllegalArgumentException(field + " is required");
     }
 
     /**
