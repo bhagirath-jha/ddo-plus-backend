@@ -1,0 +1,9 @@
+# QA profile
+spring:
+  jpa:
+    show-sql: false
+
+logging:
+  level:
+    root: INFO
+    com.example.ddoplus: INFO

@@ -1,0 +1,8 @@
+# Development profile – local defaults
+spring:
+  jpa:
+    show-sql: true
+
+logging:
+  level:
+    com.example.ddoplus: DEBUG

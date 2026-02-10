@@ -1,0 +1,2172 @@
+2026-02-10 12:07:03.866 [main] INFO  c.example.ddoplus.DdoPlusApplication - Starting DdoPlusApplication using Java 22.0.2 with PID 28036 (D:\ddoRevamp\ddo-plus-backend\target\classes started by User in D:\ddoRevamp\ddo-plus-backend)
+2026-02-10 12:07:03.868 [main] DEBUG c.example.ddoplus.DdoPlusApplication - Running with Spring Boot v3.5.9, Spring v6.2.15
+2026-02-10 12:07:03.869 [main] INFO  c.example.ddoplus.DdoPlusApplication - No active profile set, falling back to 1 default profile: "default"
+2026-02-10 12:07:05.805 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-10 12:07:05.897 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 85 ms. Found 12 JPA repository interfaces.
+2026-02-10 12:07:06.460 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8081 (http)
+2026-02-10 12:07:06.476 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-02-10 12:07:06.477 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.50]
+2026-02-10 12:07:06.556 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-02-10 12:07:06.557 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2626 ms
+2026-02-10 12:07:06.678 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-02-10 12:07:06.917 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@59ec7020
+2026-02-10 12:07:06.919 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-02-10 12:07:07.013 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-02-10 12:07:07.085 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.39.Final
+2026-02-10 12:07:07.142 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-02-10 12:07:07.508 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-10 12:07:07.596 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-02-10 12:07:07.620 [main] INFO  o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 16.8
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-10 12:07:09.007 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-10 12:07:09.011 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-10 12:07:09.379 [main] DEBUG c.e.d.s.jwt.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
+2026-02-10 12:07:09.448 [main] INFO  o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-10 12:07:10.898 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-02-10 12:07:11.054 [main] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - 47 mappings in 'requestMappingHandlerMapping'
+2026-02-10 12:07:11.182 [main] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+2026-02-10 12:07:11.219 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 556dd144-bd80-49a4-8c01-f68755b22e17
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-02-10 12:07:11.230 [main] INFO  o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-02-10 12:07:11.318 [main] DEBUG o.s.s.web.DefaultSecurityFilterChain - Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, CorsFilter, LogoutFilter, JwtAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, SessionManagementFilter, ExceptionTranslationFilter, AuthorizationFilter
+2026-02-10 12:07:11.491 [main] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerAdapter - ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2026-02-10 12:07:11.566 [main] DEBUG o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - ControllerAdvice beans: 1 @ExceptionHandler, 1 ResponseBodyAdvice
+2026-02-10 12:07:11.996 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8081 (http) with context path '/'
+2026-02-10 12:07:12.005 [main] INFO  c.example.ddoplus.DdoPlusApplication - Started DdoPlusApplication in 9.346 seconds (process running for 10.941)
+2026-02-10 12:07:29.776 [http-nio-8081-exec-3] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-02-10 12:07:29.777 [http-nio-8081-exec-3] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-02-10 12:07:29.777 [http-nio-8081-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Detected StandardServletMultipartResolver
+2026-02-10 12:07:29.777 [http-nio-8081-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Detected AcceptHeaderLocaleResolver
+2026-02-10 12:07:29.777 [http-nio-8081-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Detected FixedThemeResolver
+2026-02-10 12:07:29.780 [http-nio-8081-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Detected org.springframework.web.servlet.view.DefaultRequestToViewNameTranslator@67d85d5f
+2026-02-10 12:07:29.783 [http-nio-8081-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Detected org.springframework.web.servlet.support.SessionFlashMapManager@22c5a7fd
+2026-02-10 12:07:29.785 [http-nio-8081-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - enableLoggingRequestDetails='false': request parameters and headers will be masked to prevent unsafe logging of potentially sensitive data
+2026-02-10 12:07:29.786 [http-nio-8081-exec-3] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 9 ms
+2026-02-10 12:07:29.858 [http-nio-8081-exec-3] DEBUG o.s.security.web.FilterChainProxy - Securing OPTIONS /api/currencies
+2026-02-10 12:07:29.859 [http-nio-8081-exec-9] DEBUG o.s.security.web.FilterChainProxy - Securing OPTIONS /api/payment-terms
+2026-02-10 12:07:29.859 [http-nio-8081-exec-2] DEBUG o.s.security.web.FilterChainProxy - Securing OPTIONS /api/projects
+2026-02-10 12:07:29.858 [http-nio-8081-exec-1] DEBUG o.s.security.web.FilterChainProxy - Securing OPTIONS /api/customers
+2026-02-10 12:07:29.858 [http-nio-8081-exec-4] DEBUG o.s.security.web.FilterChainProxy - Securing OPTIONS /api/business-units
+2026-02-10 12:07:30.256 [http-nio-8081-exec-5] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/currencies
+2026-02-10 12:07:30.256 [http-nio-8081-exec-8] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/payment-terms
+2026-02-10 12:07:30.256 [http-nio-8081-exec-6] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/projects
+2026-02-10 12:07:30.265 [http-nio-8081-exec-10] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/business-units
+2026-02-10 12:07:30.271 [http-nio-8081-exec-7] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/customers
+2026-02-10 12:07:32.076 [http-nio-8081-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:07:32.075 [http-nio-8081-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:07:32.079 [http-nio-8081-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:07:32.075 [http-nio-8081-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:07:32.075 [http-nio-8081-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:07:32.547 [http-nio-8081-exec-5] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/currencies
+2026-02-10 12:07:32.548 [http-nio-8081-exec-10] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/business-units
+2026-02-10 12:07:32.547 [http-nio-8081-exec-7] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/customers
+2026-02-10 12:07:32.547 [http-nio-8081-exec-8] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/payment-terms
+2026-02-10 12:07:32.556 [http-nio-8081-exec-6] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/projects
+2026-02-10 12:07:32.570 [http-nio-8081-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/api/currencies", parameters={}
+2026-02-10 12:07:32.570 [http-nio-8081-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/api/business-units", parameters={}
+2026-02-10 12:07:32.571 [http-nio-8081-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/api/projects", parameters={}
+2026-02-10 12:07:32.571 [http-nio-8081-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/api/customers", parameters={}
+2026-02-10 12:07:32.572 [http-nio-8081-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/api/payment-terms", parameters={}
+2026-02-10 12:07:32.585 [http-nio-8081-exec-8] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.master.paymentterm.controller.PaymentTermController#getPaymentTerms(Long)
+2026-02-10 12:07:32.585 [http-nio-8081-exec-5] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.master.currency.controller.CurrencyController#getCurrencies(Long)
+2026-02-10 12:07:32.588 [http-nio-8081-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.customer.controller.CustomerController#getCustomers(Long)
+2026-02-10 12:07:32.590 [http-nio-8081-exec-6] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.project.controller.ProjectController#getProjects(Long, String, Long, Long)
+2026-02-10 12:07:32.622 [http-nio-8081-exec-10] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.master.businessunit.controller.BusinessUnitController#getBusinessUnits(Long)
+2026-02-10 12:07:32.708 [http-nio-8081-exec-5] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.master.currency.controller.CurrencyController.getCurrencies(java.lang.Long); target is of class [com.example.ddoplus.master.currency.controller.CurrencyController]
+2026-02-10 12:07:32.708 [http-nio-8081-exec-7] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.customer.controller.CustomerController.getCustomers(java.lang.Long); target is of class [com.example.ddoplus.customer.controller.CustomerController]
+2026-02-10 12:07:32.708 [http-nio-8081-exec-10] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.master.businessunit.controller.BusinessUnitController.getBusinessUnits(java.lang.Long); target is of class [com.example.ddoplus.master.businessunit.controller.BusinessUnitController]
+2026-02-10 12:07:32.712 [http-nio-8081-exec-8] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.master.paymentterm.controller.PaymentTermController.getPaymentTerms(java.lang.Long); target is of class [com.example.ddoplus.master.paymentterm.controller.PaymentTermController]
+2026-02-10 12:07:32.720 [http-nio-8081-exec-6] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.project.controller.ProjectController.getProjects(java.lang.Long,java.lang.String,java.lang.Long,java.lang.Long); target is of class [com.example.ddoplus.project.controller.ProjectController]
+2026-02-10 12:07:32.796 [http-nio-8081-exec-6] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.project.controller.ProjectController.getProjects(java.lang.Long,java.lang.String,java.lang.Long,java.lang.Long); target is of class [com.example.ddoplus.project.controller.ProjectController]
+2026-02-10 12:07:32.796 [http-nio-8081-exec-10] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.master.businessunit.controller.BusinessUnitController.getBusinessUnits(java.lang.Long); target is of class [com.example.ddoplus.master.businessunit.controller.BusinessUnitController]
+2026-02-10 12:07:32.796 [http-nio-8081-exec-8] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.master.paymentterm.controller.PaymentTermController.getPaymentTerms(java.lang.Long); target is of class [com.example.ddoplus.master.paymentterm.controller.PaymentTermController]
+2026-02-10 12:07:32.796 [http-nio-8081-exec-5] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.master.currency.controller.CurrencyController.getCurrencies(java.lang.Long); target is of class [com.example.ddoplus.master.currency.controller.CurrencyController]
+2026-02-10 12:07:32.803 [http-nio-8081-exec-7] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.customer.controller.CustomerController.getCustomers(java.lang.Long); target is of class [com.example.ddoplus.customer.controller.CustomerController]
+2026-02-10 12:07:33.057 [http-nio-8081-exec-10] DEBUG org.hibernate.SQL - 
+    SELECT
+        * 
+    FROM
+        "WTT_BusinessUnit" bu 
+    WHERE
+        (
+            ? IS NULL 
+            OR bu.id = ?
+        )
+2026-02-10 12:07:33.057 [http-nio-8081-exec-8] DEBUG org.hibernate.SQL - 
+    SELECT
+        * 
+    FROM
+        "WTT_PaymentTerm" pt 
+    WHERE
+        (
+            ? IS NULL 
+            OR pt.id = ?
+        )
+2026-02-10 12:07:33.061 [http-nio-8081-exec-5] DEBUG org.hibernate.SQL - 
+    SELECT
+        * 
+    FROM
+        "WTT_Currency" c 
+    WHERE
+        (
+            ? IS NULL 
+            OR c.id = ?
+        )
+2026-02-10 12:07:33.063 [http-nio-8081-exec-6] DEBUG org.hibernate.SQL - 
+    SELECT
+        p.id,
+        p.name,
+        p."purchaseOrder",
+        p."sowEndDate",
+        p."FK_WTT_Customer_ID",
+        p."FK_WTT_BusinessUnit_ID",
+        p."locationCity",
+        p."locationCountry",
+        p."POC_name",
+        p."POC_email",
+        p."projectType",
+        p."FK_WTT_PaymentTerm_ID",
+        p."FK_WTT_Currency_ID",
+        p."projectStatus",
+        p."isActive",
+        p."createdById",
+        p."updatedById",
+        p."createdAt",
+        p."updatedAt" 
+    FROM
+        "WTT_Project" p 
+    WHERE
+        (
+            ? IS NULL 
+            OR p.id = ?
+        ) 
+        AND (
+            ? IS NULL 
+            OR p."projectStatus" = ?
+        ) 
+        AND (
+            ? IS NULL 
+            OR p."FK_WTT_Customer_ID" = ?
+        ) 
+        AND (
+            ? IS NULL 
+            OR p."FK_WTT_BusinessUnit_ID" = ?
+        )
+2026-02-10 12:07:33.062 [http-nio-8081-exec-7] DEBUG org.hibernate.SQL - 
+    SELECT
+        * 
+    FROM
+        "WTT_Customer" c 
+    WHERE
+        (
+            ? IS NULL 
+            OR c.id = ?
+        ) 
+    ORDER BY
+        c.id DESC
+2026-02-10 12:07:33.238 [http-nio-8081-exec-8] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:07:33.242 [http-nio-8081-exec-5] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:07:33.243 [http-nio-8081-exec-10] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:07:33.246 [http-nio-8081-exec-8] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [[com.example.ddoplus.master.paymentterm.dto.PaymentTermResponseDTO@417a50af, com.example.ddoplus.mas (truncated)...]
+2026-02-10 12:07:33.248 [http-nio-8081-exec-5] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [[com.example.ddoplus.master.currency.dto.CurrencyResponseDTO@5ee20def, com.example.ddoplus.master.cu (truncated)...]
+2026-02-10 12:07:33.252 [http-nio-8081-exec-10] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [[com.example.ddoplus.master.businessunit.dto.BusinessUnitResponseDTO@3a223ee4, com.example.ddoplus.m (truncated)...]
+2026-02-10 12:07:33.270 [http-nio-8081-exec-7] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:07:33.271 [http-nio-8081-exec-7] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [[com.example.ddoplus.customer.dto.CustomerResponseDTO@5b3881e3, com.example.ddoplus.customer.dto.Cus (truncated)...]
+2026-02-10 12:07:33.313 [http-nio-8081-exec-6] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:07:33.315 [http-nio-8081-exec-6] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [[com.example.ddoplus.project.dto.ProjectResponseDTO@5a3c2357, com.example.ddoplus.project.dto.Projec (truncated)...]
+2026-02-10 12:07:33.569 [http-nio-8081-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:07:33.596 [http-nio-8081-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:07:33.596 [http-nio-8081-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:07:33.604 [http-nio-8081-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:07:33.619 [http-nio-8081-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:07:56.998 [http-nio-8081-exec-4] DEBUG o.s.security.web.FilterChainProxy - Securing OPTIONS /api/v1/auth/login
+2026-02-10 12:07:57.005 [http-nio-8081-exec-9] DEBUG o.s.security.web.FilterChainProxy - Securing POST /api/v1/auth/login
+2026-02-10 12:07:57.006 [http-nio-8081-exec-9] DEBUG o.s.s.w.a.AnonymousAuthenticationFilter - Set SecurityContextHolder to anonymous SecurityContext
+2026-02-10 12:07:57.007 [http-nio-8081-exec-9] DEBUG o.s.security.web.FilterChainProxy - Secured POST /api/v1/auth/login
+2026-02-10 12:07:57.008 [http-nio-8081-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - POST "/api/v1/auth/login", parameters={}
+2026-02-10 12:07:57.008 [http-nio-8081-exec-9] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.auth.controller.AuthController#login(LoginRequest)
+2026-02-10 12:07:57.068 [http-nio-8081-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Read "application/json;charset=UTF-8" to [com.example.ddoplus.auth.dto.LoginRequest@63a8f1c9]
+2026-02-10 12:07:57.074 [http-nio-8081-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0."appLang",
+        u1_0."createdAt",
+        u1_0."createdById",
+        u1_0.email,
+        u1_0."FK_User_ID",
+        u1_0.nickname,
+        u1_0.password,
+        u1_0.phone,
+        u1_0."resetToken",
+        u1_0.sort,
+        u1_0."systemSettings",
+        u1_0."updatedAt",
+        u1_0."updatedById" 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+2026-02-10 12:07:57.854 [http-nio-8081-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=? 
+    order by
+        ru1_0."roleName"
+2026-02-10 12:07:57.868 [http-nio-8081-exec-9] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:07:57.869 [http-nio-8081-exec-9] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [com.example.ddoplus.auth.dto.LoginResponse@65ab4f5d]
+2026-02-10 12:07:57.874 [http-nio-8081-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:08:00.032 [spring-session-1] ERROR o.s.s.s.TaskUtils$LoggingErrorHandler - Unexpected error occurred in scheduled task
+org.springframework.jdbc.BadSqlGrammarException: PreparedStatementCallback; bad SQL grammar [DELETE FROM SPRING_SESSION
+WHERE EXPIRY_TIME < ?
+]
+	at org.springframework.jdbc.support.SQLErrorCodeSQLExceptionTranslator.doTranslate(SQLErrorCodeSQLExceptionTranslator.java:246)
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:107)
+	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1556)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:972)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1016)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1026)
+	at org.springframework.session.jdbc.JdbcIndexedSessionRepository.lambda$cleanUpExpiredSessions$8(JdbcIndexedSessionRepository.java:649)
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
+	at org.springframework.session.jdbc.JdbcIndexedSessionRepository.cleanUpExpiredSessions(JdbcIndexedSessionRepository.java:648)
+	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54)
+	at org.springframework.scheduling.concurrent.ReschedulingRunnable.run(ReschedulingRunnable.java:96)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+Caused by: org.postgresql.util.PSQLException: ERROR: relation "spring_session" does not exist
+  Position: 13
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2736)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2421)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:372)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:525)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:435)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:196)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:157)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeUpdate(ProxyPreparedStatement.java:61)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeUpdate(HikariProxyPreparedStatement.java)
+	at org.springframework.jdbc.core.JdbcTemplate.lambda$update$2(JdbcTemplate.java:977)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:658)
+	... 14 common frames omitted
+2026-02-10 12:08:00.383 [http-nio-8081-exec-1] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/business-units
+2026-02-10 12:08:00.383 [http-nio-8081-exec-3] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/currencies
+2026-02-10 12:08:00.384 [http-nio-8081-exec-2] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/customers
+2026-02-10 12:08:00.384 [http-nio-8081-exec-8] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/payment-terms
+2026-02-10 12:08:00.396 [http-nio-8081-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:08:00.400 [http-nio-8081-exec-2] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/customers
+2026-02-10 12:08:00.400 [http-nio-8081-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/api/customers", parameters={}
+2026-02-10 12:08:00.400 [http-nio-8081-exec-2] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.customer.controller.CustomerController#getCustomers(Long)
+2026-02-10 12:08:00.401 [http-nio-8081-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:08:00.401 [http-nio-8081-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:08:00.404 [http-nio-8081-exec-3] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/currencies
+2026-02-10 12:08:00.404 [http-nio-8081-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/api/currencies", parameters={}
+2026-02-10 12:08:00.405 [http-nio-8081-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.master.currency.controller.CurrencyController#getCurrencies(Long)
+2026-02-10 12:08:00.405 [http-nio-8081-exec-1] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/business-units
+2026-02-10 12:08:00.405 [http-nio-8081-exec-3] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.master.currency.controller.CurrencyController.getCurrencies(java.lang.Long); target is of class [com.example.ddoplus.master.currency.controller.CurrencyController]
+2026-02-10 12:08:00.406 [http-nio-8081-exec-3] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.master.currency.controller.CurrencyController.getCurrencies(java.lang.Long); target is of class [com.example.ddoplus.master.currency.controller.CurrencyController]
+2026-02-10 12:08:00.406 [http-nio-8081-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/api/business-units", parameters={}
+2026-02-10 12:08:00.407 [http-nio-8081-exec-2] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.customer.controller.CustomerController.getCustomers(java.lang.Long); target is of class [com.example.ddoplus.customer.controller.CustomerController]
+2026-02-10 12:08:00.409 [http-nio-8081-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:08:00.410 [http-nio-8081-exec-2] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.customer.controller.CustomerController.getCustomers(java.lang.Long); target is of class [com.example.ddoplus.customer.controller.CustomerController]
+2026-02-10 12:08:00.412 [http-nio-8081-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.master.businessunit.controller.BusinessUnitController#getBusinessUnits(Long)
+2026-02-10 12:08:00.412 [http-nio-8081-exec-3] DEBUG org.hibernate.SQL - 
+    SELECT
+        * 
+    FROM
+        "WTT_Currency" c 
+    WHERE
+        (
+            ? IS NULL 
+            OR c.id = ?
+        )
+2026-02-10 12:08:00.412 [http-nio-8081-exec-1] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.master.businessunit.controller.BusinessUnitController.getBusinessUnits(java.lang.Long); target is of class [com.example.ddoplus.master.businessunit.controller.BusinessUnitController]
+2026-02-10 12:08:00.412 [http-nio-8081-exec-1] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.master.businessunit.controller.BusinessUnitController.getBusinessUnits(java.lang.Long); target is of class [com.example.ddoplus.master.businessunit.controller.BusinessUnitController]
+2026-02-10 12:08:00.416 [http-nio-8081-exec-3] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:08:00.416 [http-nio-8081-exec-3] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [[com.example.ddoplus.master.currency.dto.CurrencyResponseDTO@66b2d91f, com.example.ddoplus.master.cu (truncated)...]
+2026-02-10 12:08:00.418 [http-nio-8081-exec-2] DEBUG org.hibernate.SQL - 
+    SELECT
+        * 
+    FROM
+        "WTT_Customer" c 
+    WHERE
+        (
+            ? IS NULL 
+            OR c.id = ?
+        ) 
+    ORDER BY
+        c.id DESC
+2026-02-10 12:08:00.420 [http-nio-8081-exec-1] DEBUG org.hibernate.SQL - 
+    SELECT
+        * 
+    FROM
+        "WTT_BusinessUnit" bu 
+    WHERE
+        (
+            ? IS NULL 
+            OR bu.id = ?
+        )
+2026-02-10 12:08:00.423 [http-nio-8081-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:08:00.424 [http-nio-8081-exec-8] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/payment-terms
+2026-02-10 12:08:00.426 [http-nio-8081-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/api/payment-terms", parameters={}
+2026-02-10 12:08:00.426 [http-nio-8081-exec-8] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.master.paymentterm.controller.PaymentTermController#getPaymentTerms(Long)
+2026-02-10 12:08:00.429 [http-nio-8081-exec-8] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.master.paymentterm.controller.PaymentTermController.getPaymentTerms(java.lang.Long); target is of class [com.example.ddoplus.master.paymentterm.controller.PaymentTermController]
+2026-02-10 12:08:00.430 [http-nio-8081-exec-8] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.master.paymentterm.controller.PaymentTermController.getPaymentTerms(java.lang.Long); target is of class [com.example.ddoplus.master.paymentterm.controller.PaymentTermController]
+2026-02-10 12:08:00.432 [http-nio-8081-exec-1] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:08:00.433 [http-nio-8081-exec-1] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [[com.example.ddoplus.master.businessunit.dto.BusinessUnitResponseDTO@3672467b, com.example.ddoplus.m (truncated)...]
+2026-02-10 12:08:00.432 [http-nio-8081-exec-8] DEBUG org.hibernate.SQL - 
+    SELECT
+        * 
+    FROM
+        "WTT_PaymentTerm" pt 
+    WHERE
+        (
+            ? IS NULL 
+            OR pt.id = ?
+        )
+2026-02-10 12:08:00.436 [http-nio-8081-exec-2] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:08:00.436 [http-nio-8081-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:08:00.436 [http-nio-8081-exec-2] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [[com.example.ddoplus.customer.dto.CustomerResponseDTO@338e2bc9, com.example.ddoplus.customer.dto.Cus (truncated)...]
+2026-02-10 12:08:00.438 [http-nio-8081-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:08:00.441 [http-nio-8081-exec-8] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:08:00.441 [http-nio-8081-exec-8] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [[com.example.ddoplus.master.paymentterm.dto.PaymentTermResponseDTO@4451c5a6, com.example.ddoplus.mas (truncated)...]
+2026-02-10 12:08:00.442 [http-nio-8081-exec-10] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/customers
+2026-02-10 12:08:00.445 [http-nio-8081-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:08:00.455 [http-nio-8081-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:08:00.460 [http-nio-8081-exec-10] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/customers
+2026-02-10 12:08:00.460 [http-nio-8081-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/api/customers", parameters={}
+2026-02-10 12:08:00.460 [http-nio-8081-exec-10] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.customer.controller.CustomerController#getCustomers(Long)
+2026-02-10 12:08:00.462 [http-nio-8081-exec-10] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.customer.controller.CustomerController.getCustomers(java.lang.Long); target is of class [com.example.ddoplus.customer.controller.CustomerController]
+2026-02-10 12:08:00.463 [http-nio-8081-exec-10] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.customer.controller.CustomerController.getCustomers(java.lang.Long); target is of class [com.example.ddoplus.customer.controller.CustomerController]
+2026-02-10 12:08:00.467 [http-nio-8081-exec-10] DEBUG org.hibernate.SQL - 
+    SELECT
+        * 
+    FROM
+        "WTT_Customer" c 
+    WHERE
+        (
+            ? IS NULL 
+            OR c.id = ?
+        ) 
+    ORDER BY
+        c.id DESC
+2026-02-10 12:08:00.483 [http-nio-8081-exec-10] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:08:00.484 [http-nio-8081-exec-10] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [[com.example.ddoplus.customer.dto.CustomerResponseDTO@68da6556, com.example.ddoplus.customer.dto.Cus (truncated)...]
+2026-02-10 12:08:00.512 [http-nio-8081-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:09:00.022 [spring-session-1] ERROR o.s.s.s.TaskUtils$LoggingErrorHandler - Unexpected error occurred in scheduled task
+org.springframework.jdbc.BadSqlGrammarException: PreparedStatementCallback; bad SQL grammar [DELETE FROM SPRING_SESSION
+WHERE EXPIRY_TIME < ?
+]
+	at org.springframework.jdbc.support.SQLErrorCodeSQLExceptionTranslator.doTranslate(SQLErrorCodeSQLExceptionTranslator.java:246)
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:107)
+	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1556)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:972)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1016)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1026)
+	at org.springframework.session.jdbc.JdbcIndexedSessionRepository.lambda$cleanUpExpiredSessions$8(JdbcIndexedSessionRepository.java:649)
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
+	at org.springframework.session.jdbc.JdbcIndexedSessionRepository.cleanUpExpiredSessions(JdbcIndexedSessionRepository.java:648)
+	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54)
+	at org.springframework.scheduling.concurrent.ReschedulingRunnable.run(ReschedulingRunnable.java:96)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+Caused by: org.postgresql.util.PSQLException: ERROR: relation "spring_session" does not exist
+  Position: 13
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2736)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2421)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:372)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:525)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:435)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:196)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:157)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeUpdate(ProxyPreparedStatement.java:61)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeUpdate(HikariProxyPreparedStatement.java)
+	at org.springframework.jdbc.core.JdbcTemplate.lambda$update$2(JdbcTemplate.java:977)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:658)
+	... 14 common frames omitted
+2026-02-10 12:09:03.774 [http-nio-8081-exec-3] DEBUG o.s.security.web.FilterChainProxy - Securing OPTIONS /api/customers
+2026-02-10 12:09:03.779 [http-nio-8081-exec-1] DEBUG o.s.security.web.FilterChainProxy - Securing POST /api/customers
+2026-02-10 12:09:03.812 [http-nio-8081-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:09:03.832 [http-nio-8081-exec-1] DEBUG o.s.security.web.FilterChainProxy - Secured POST /api/customers
+2026-02-10 12:09:03.833 [http-nio-8081-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - POST "/api/customers", parameters={}
+2026-02-10 12:09:03.833 [http-nio-8081-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.customer.controller.CustomerController#createCustomer(CustomerCreateRequestDTO)
+2026-02-10 12:09:03.866 [http-nio-8081-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Read "application/json;charset=UTF-8" to [com.example.ddoplus.customer.dto.CustomerCreateRequestDTO@3159036c]
+2026-02-10 12:09:04.004 [http-nio-8081-exec-1] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.customer.controller.CustomerController.createCustomer(com.example.ddoplus.customer.dto.CustomerCreateRequestDTO); target is of class [com.example.ddoplus.customer.controller.CustomerController]
+2026-02-10 12:09:04.005 [http-nio-8081-exec-1] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.customer.controller.CustomerController.createCustomer(com.example.ddoplus.customer.dto.CustomerCreateRequestDTO); target is of class [com.example.ddoplus.customer.controller.CustomerController]
+2026-02-10 12:09:04.006 [http-nio-8081-exec-1] INFO  c.e.d.c.service.CustomerService - Creating new customer with name: AION
+2026-02-10 12:09:04.020 [http-nio-8081-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.id,
+        c1_0."createdAt",
+        c1_0."createdById",
+        c1_0.description,
+        c1_0."isActive",
+        c1_0.name,
+        c1_0."POC_from_sales",
+        c1_0."updatedAt",
+        c1_0."updatedById" 
+    from
+        "WTT_Customer" c1_0 
+    where
+        c1_0.name=?
+2026-02-10 12:09:04.138 [http-nio-8081-exec-1] DEBUG org.hibernate.SQL - 
+    insert 
+    into
+        "WTT_Customer"
+        ("createdAt", "createdById", description, "isActive", name, "POC_from_sales", "updatedAt", "updatedById") 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?)
+2026-02-10 12:09:04.229 [http-nio-8081-exec-1] INFO  c.e.d.c.service.CustomerService - Customer created successfully with ID: 53
+2026-02-10 12:09:04.264 [http-nio-8081-exec-1] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:09:04.265 [http-nio-8081-exec-1] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [com.example.ddoplus.customer.dto.CustomerResponseDTO@2112ba18]
+2026-02-10 12:09:04.267 [http-nio-8081-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 201 CREATED
+2026-02-10 12:09:04.279 [http-nio-8081-exec-2] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/customers
+2026-02-10 12:09:04.302 [http-nio-8081-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:09:04.307 [http-nio-8081-exec-2] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/customers
+2026-02-10 12:09:04.310 [http-nio-8081-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/api/customers", parameters={}
+2026-02-10 12:09:04.311 [http-nio-8081-exec-2] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.customer.controller.CustomerController#getCustomers(Long)
+2026-02-10 12:09:04.313 [http-nio-8081-exec-2] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.customer.controller.CustomerController.getCustomers(java.lang.Long); target is of class [com.example.ddoplus.customer.controller.CustomerController]
+2026-02-10 12:09:04.317 [http-nio-8081-exec-2] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.customer.controller.CustomerController.getCustomers(java.lang.Long); target is of class [com.example.ddoplus.customer.controller.CustomerController]
+2026-02-10 12:09:04.322 [http-nio-8081-exec-2] DEBUG org.hibernate.SQL - 
+    SELECT
+        * 
+    FROM
+        "WTT_Customer" c 
+    WHERE
+        (
+            ? IS NULL 
+            OR c.id = ?
+        ) 
+    ORDER BY
+        c.id DESC
+2026-02-10 12:09:04.334 [http-nio-8081-exec-2] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:09:04.334 [http-nio-8081-exec-2] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [[com.example.ddoplus.customer.dto.CustomerResponseDTO@146406c1, com.example.ddoplus.customer.dto.Cus (truncated)...]
+2026-02-10 12:09:04.337 [http-nio-8081-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:09:42.165 [http-nio-8081-exec-8] DEBUG o.s.security.web.FilterChainProxy - Securing OPTIONS /api/customers/53
+2026-02-10 12:09:42.173 [http-nio-8081-exec-10] DEBUG o.s.security.web.FilterChainProxy - Securing PUT /api/customers/53
+2026-02-10 12:09:42.186 [http-nio-8081-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:09:42.195 [http-nio-8081-exec-10] DEBUG o.s.security.web.FilterChainProxy - Secured PUT /api/customers/53
+2026-02-10 12:09:42.196 [http-nio-8081-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - PUT "/api/customers/53", parameters={}
+2026-02-10 12:09:42.200 [http-nio-8081-exec-10] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.customer.controller.CustomerController#updateCustomer(Long, CustomerUpdateRequestDTO)
+2026-02-10 12:09:42.220 [http-nio-8081-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Read "application/json;charset=UTF-8" to [com.example.ddoplus.customer.dto.CustomerUpdateRequestDTO@25963a2b]
+2026-02-10 12:09:42.226 [http-nio-8081-exec-10] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.customer.controller.CustomerController.updateCustomer(java.lang.Long,com.example.ddoplus.customer.dto.CustomerUpdateRequestDTO); target is of class [com.example.ddoplus.customer.controller.CustomerController]
+2026-02-10 12:09:42.231 [http-nio-8081-exec-10] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.customer.controller.CustomerController.updateCustomer(java.lang.Long,com.example.ddoplus.customer.dto.CustomerUpdateRequestDTO); target is of class [com.example.ddoplus.customer.controller.CustomerController]
+2026-02-10 12:09:42.233 [http-nio-8081-exec-10] INFO  c.e.d.c.service.CustomerService - Updating customer with ID: 53
+2026-02-10 12:09:42.292 [http-nio-8081-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.id,
+        c1_0."createdAt",
+        c1_0."createdById",
+        c1_0.description,
+        c1_0."isActive",
+        c1_0.name,
+        c1_0."POC_from_sales",
+        c1_0."updatedAt",
+        c1_0."updatedById" 
+    from
+        "WTT_Customer" c1_0 
+    where
+        c1_0.id=?
+2026-02-10 12:09:42.405 [http-nio-8081-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        case 
+            when count(c1_0.id)>0 
+                then true 
+            else false 
+    end 
+from
+    "WTT_Customer" c1_0 
+where
+    c1_0.name=? 
+    and (
+        ? is null 
+        or c1_0.id<>?
+    )
+2026-02-10 12:09:42.437 [http-nio-8081-exec-10] INFO  c.e.d.c.service.CustomerService - Customer updated successfully with ID: 53
+2026-02-10 12:09:42.494 [http-nio-8081-exec-10] DEBUG org.hibernate.SQL - 
+    update
+        "WTT_Customer" 
+    set
+        "createdById"=?,
+        description=?,
+        "isActive"=?,
+        name=?,
+        "POC_from_sales"=?,
+        "updatedAt"=?,
+        "updatedById"=? 
+    where
+        id=?
+2026-02-10 12:09:42.529 [http-nio-8081-exec-10] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:09:42.529 [http-nio-8081-exec-10] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [com.example.ddoplus.customer.dto.CustomerResponseDTO@59d725c5]
+2026-02-10 12:09:42.535 [http-nio-8081-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:09:42.565 [http-nio-8081-exec-7] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/customers
+2026-02-10 12:09:42.596 [http-nio-8081-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:09:42.616 [http-nio-8081-exec-7] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/customers
+2026-02-10 12:09:42.618 [http-nio-8081-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/api/customers", parameters={}
+2026-02-10 12:09:42.619 [http-nio-8081-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.customer.controller.CustomerController#getCustomers(Long)
+2026-02-10 12:09:42.630 [http-nio-8081-exec-7] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.customer.controller.CustomerController.getCustomers(java.lang.Long); target is of class [com.example.ddoplus.customer.controller.CustomerController]
+2026-02-10 12:09:42.637 [http-nio-8081-exec-7] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.customer.controller.CustomerController.getCustomers(java.lang.Long); target is of class [com.example.ddoplus.customer.controller.CustomerController]
+2026-02-10 12:09:42.645 [http-nio-8081-exec-7] DEBUG org.hibernate.SQL - 
+    SELECT
+        * 
+    FROM
+        "WTT_Customer" c 
+    WHERE
+        (
+            ? IS NULL 
+            OR c.id = ?
+        ) 
+    ORDER BY
+        c.id DESC
+2026-02-10 12:09:42.683 [http-nio-8081-exec-7] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:09:42.684 [http-nio-8081-exec-7] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [[com.example.ddoplus.customer.dto.CustomerResponseDTO@4fea987d, com.example.ddoplus.customer.dto.Cus (truncated)...]
+2026-02-10 12:09:42.696 [http-nio-8081-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:10:00.013 [spring-session-1] ERROR o.s.s.s.TaskUtils$LoggingErrorHandler - Unexpected error occurred in scheduled task
+org.springframework.jdbc.BadSqlGrammarException: PreparedStatementCallback; bad SQL grammar [DELETE FROM SPRING_SESSION
+WHERE EXPIRY_TIME < ?
+]
+	at org.springframework.jdbc.support.SQLErrorCodeSQLExceptionTranslator.doTranslate(SQLErrorCodeSQLExceptionTranslator.java:246)
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:107)
+	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1556)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:972)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1016)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1026)
+	at org.springframework.session.jdbc.JdbcIndexedSessionRepository.lambda$cleanUpExpiredSessions$8(JdbcIndexedSessionRepository.java:649)
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
+	at org.springframework.session.jdbc.JdbcIndexedSessionRepository.cleanUpExpiredSessions(JdbcIndexedSessionRepository.java:648)
+	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54)
+	at org.springframework.scheduling.concurrent.ReschedulingRunnable.run(ReschedulingRunnable.java:96)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+Caused by: org.postgresql.util.PSQLException: ERROR: relation "spring_session" does not exist
+  Position: 13
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2736)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2421)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:372)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:525)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:435)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:196)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:157)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeUpdate(ProxyPreparedStatement.java:61)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeUpdate(HikariProxyPreparedStatement.java)
+	at org.springframework.jdbc.core.JdbcTemplate.lambda$update$2(JdbcTemplate.java:977)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:658)
+	... 14 common frames omitted
+2026-02-10 12:10:19.479 [http-nio-8081-exec-5] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/customers
+2026-02-10 12:10:19.484 [http-nio-8081-exec-4] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/currencies
+2026-02-10 12:10:19.486 [http-nio-8081-exec-9] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/business-units
+2026-02-10 12:10:19.486 [http-nio-8081-exec-6] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/payment-terms
+2026-02-10 12:10:19.498 [http-nio-8081-exec-3] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/projects
+2026-02-10 12:10:19.500 [http-nio-8081-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:10:19.501 [http-nio-8081-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:10:19.501 [http-nio-8081-exec-5] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:10:19.504 [http-nio-8081-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:10:19.504 [http-nio-8081-exec-4] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/currencies
+2026-02-10 12:10:19.504 [http-nio-8081-exec-6] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/payment-terms
+2026-02-10 12:10:19.505 [http-nio-8081-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/api/currencies", parameters={}
+2026-02-10 12:10:19.505 [http-nio-8081-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/api/payment-terms", parameters={}
+2026-02-10 12:10:19.505 [http-nio-8081-exec-6] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.master.paymentterm.controller.PaymentTermController#getPaymentTerms(Long)
+2026-02-10 12:10:19.506 [http-nio-8081-exec-4] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.master.currency.controller.CurrencyController#getCurrencies(Long)
+2026-02-10 12:10:19.506 [http-nio-8081-exec-6] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.master.paymentterm.controller.PaymentTermController.getPaymentTerms(java.lang.Long); target is of class [com.example.ddoplus.master.paymentterm.controller.PaymentTermController]
+2026-02-10 12:10:19.506 [http-nio-8081-exec-6] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.master.paymentterm.controller.PaymentTermController.getPaymentTerms(java.lang.Long); target is of class [com.example.ddoplus.master.paymentterm.controller.PaymentTermController]
+2026-02-10 12:10:19.506 [http-nio-8081-exec-3] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/projects
+2026-02-10 12:10:19.506 [http-nio-8081-exec-4] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.master.currency.controller.CurrencyController.getCurrencies(java.lang.Long); target is of class [com.example.ddoplus.master.currency.controller.CurrencyController]
+2026-02-10 12:10:19.506 [http-nio-8081-exec-5] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/customers
+2026-02-10 12:10:19.506 [http-nio-8081-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/api/projects", parameters={}
+2026-02-10 12:10:19.506 [http-nio-8081-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/api/customers", parameters={}
+2026-02-10 12:10:19.507 [http-nio-8081-exec-4] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.master.currency.controller.CurrencyController.getCurrencies(java.lang.Long); target is of class [com.example.ddoplus.master.currency.controller.CurrencyController]
+2026-02-10 12:10:19.507 [http-nio-8081-exec-5] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.customer.controller.CustomerController#getCustomers(Long)
+2026-02-10 12:10:19.507 [http-nio-8081-exec-6] DEBUG org.hibernate.SQL - 
+    SELECT
+        * 
+    FROM
+        "WTT_PaymentTerm" pt 
+    WHERE
+        (
+            ? IS NULL 
+            OR pt.id = ?
+        )
+2026-02-10 12:10:19.507 [http-nio-8081-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.project.controller.ProjectController#getProjects(Long, String, Long, Long)
+2026-02-10 12:10:19.507 [http-nio-8081-exec-9] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:10:19.507 [http-nio-8081-exec-5] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.customer.controller.CustomerController.getCustomers(java.lang.Long); target is of class [com.example.ddoplus.customer.controller.CustomerController]
+2026-02-10 12:10:19.507 [http-nio-8081-exec-5] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.customer.controller.CustomerController.getCustomers(java.lang.Long); target is of class [com.example.ddoplus.customer.controller.CustomerController]
+2026-02-10 12:10:19.507 [http-nio-8081-exec-4] DEBUG org.hibernate.SQL - 
+    SELECT
+        * 
+    FROM
+        "WTT_Currency" c 
+    WHERE
+        (
+            ? IS NULL 
+            OR c.id = ?
+        )
+2026-02-10 12:10:19.507 [http-nio-8081-exec-3] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.project.controller.ProjectController.getProjects(java.lang.Long,java.lang.String,java.lang.Long,java.lang.Long); target is of class [com.example.ddoplus.project.controller.ProjectController]
+2026-02-10 12:10:19.508 [http-nio-8081-exec-3] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.project.controller.ProjectController.getProjects(java.lang.Long,java.lang.String,java.lang.Long,java.lang.Long); target is of class [com.example.ddoplus.project.controller.ProjectController]
+2026-02-10 12:10:19.508 [http-nio-8081-exec-5] DEBUG org.hibernate.SQL - 
+    SELECT
+        * 
+    FROM
+        "WTT_Customer" c 
+    WHERE
+        (
+            ? IS NULL 
+            OR c.id = ?
+        ) 
+    ORDER BY
+        c.id DESC
+2026-02-10 12:10:19.509 [http-nio-8081-exec-3] DEBUG org.hibernate.SQL - 
+    SELECT
+        p.id,
+        p.name,
+        p."purchaseOrder",
+        p."sowEndDate",
+        p."FK_WTT_Customer_ID",
+        p."FK_WTT_BusinessUnit_ID",
+        p."locationCity",
+        p."locationCountry",
+        p."POC_name",
+        p."POC_email",
+        p."projectType",
+        p."FK_WTT_PaymentTerm_ID",
+        p."FK_WTT_Currency_ID",
+        p."projectStatus",
+        p."isActive",
+        p."createdById",
+        p."updatedById",
+        p."createdAt",
+        p."updatedAt" 
+    FROM
+        "WTT_Project" p 
+    WHERE
+        (
+            ? IS NULL 
+            OR p.id = ?
+        ) 
+        AND (
+            ? IS NULL 
+            OR p."projectStatus" = ?
+        ) 
+        AND (
+            ? IS NULL 
+            OR p."FK_WTT_Customer_ID" = ?
+        ) 
+        AND (
+            ? IS NULL 
+            OR p."FK_WTT_BusinessUnit_ID" = ?
+        )
+2026-02-10 12:10:19.510 [http-nio-8081-exec-9] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/business-units
+2026-02-10 12:10:19.510 [http-nio-8081-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/api/business-units", parameters={}
+2026-02-10 12:10:19.512 [http-nio-8081-exec-4] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:10:19.512 [http-nio-8081-exec-9] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.master.businessunit.controller.BusinessUnitController#getBusinessUnits(Long)
+2026-02-10 12:10:19.512 [http-nio-8081-exec-4] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [[com.example.ddoplus.master.currency.dto.CurrencyResponseDTO@713c19b4, com.example.ddoplus.master.cu (truncated)...]
+2026-02-10 12:10:19.513 [http-nio-8081-exec-9] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.master.businessunit.controller.BusinessUnitController.getBusinessUnits(java.lang.Long); target is of class [com.example.ddoplus.master.businessunit.controller.BusinessUnitController]
+2026-02-10 12:10:19.513 [http-nio-8081-exec-9] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.master.businessunit.controller.BusinessUnitController.getBusinessUnits(java.lang.Long); target is of class [com.example.ddoplus.master.businessunit.controller.BusinessUnitController]
+2026-02-10 12:10:19.513 [http-nio-8081-exec-6] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:10:19.513 [http-nio-8081-exec-6] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [[com.example.ddoplus.master.paymentterm.dto.PaymentTermResponseDTO@5dcc7f8b, com.example.ddoplus.mas (truncated)...]
+2026-02-10 12:10:19.514 [http-nio-8081-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:10:19.514 [http-nio-8081-exec-5] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:10:19.514 [http-nio-8081-exec-5] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [[com.example.ddoplus.customer.dto.CustomerResponseDTO@bff8532, com.example.ddoplus.customer.dto.Cust (truncated)...]
+2026-02-10 12:10:19.514 [http-nio-8081-exec-9] DEBUG org.hibernate.SQL - 
+    SELECT
+        * 
+    FROM
+        "WTT_BusinessUnit" bu 
+    WHERE
+        (
+            ? IS NULL 
+            OR bu.id = ?
+        )
+2026-02-10 12:10:19.515 [http-nio-8081-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:10:19.517 [http-nio-8081-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:10:19.522 [http-nio-8081-exec-9] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:10:19.522 [http-nio-8081-exec-9] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [[com.example.ddoplus.master.businessunit.dto.BusinessUnitResponseDTO@42b17e25, com.example.ddoplus.m (truncated)...]
+2026-02-10 12:10:19.523 [http-nio-8081-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:10:19.528 [http-nio-8081-exec-3] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:10:19.528 [http-nio-8081-exec-3] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [[com.example.ddoplus.project.dto.ProjectResponseDTO@26031440, com.example.ddoplus.project.dto.Projec (truncated)...]
+2026-02-10 12:10:19.534 [http-nio-8081-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:10:42.382 [http-nio-8081-exec-1] DEBUG o.s.security.web.FilterChainProxy - Securing OPTIONS /api/projects/84
+2026-02-10 12:10:42.387 [http-nio-8081-exec-2] DEBUG o.s.security.web.FilterChainProxy - Securing PUT /api/projects/84
+2026-02-10 12:10:42.393 [http-nio-8081-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:10:42.396 [http-nio-8081-exec-2] DEBUG o.s.security.web.FilterChainProxy - Secured PUT /api/projects/84
+2026-02-10 12:10:42.396 [http-nio-8081-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - PUT "/api/projects/84", parameters={}
+2026-02-10 12:10:42.397 [http-nio-8081-exec-2] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.project.controller.ProjectController#updateProject(Long, ProjectUpdateRequestDTO)
+2026-02-10 12:10:42.416 [http-nio-8081-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Read "application/json;charset=UTF-8" to [com.example.ddoplus.project.dto.ProjectUpdateRequestDTO@5a768f5f]
+2026-02-10 12:10:42.464 [http-nio-8081-exec-2] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.project.controller.ProjectController.updateProject(java.lang.Long,com.example.ddoplus.project.dto.ProjectUpdateRequestDTO); target is of class [com.example.ddoplus.project.controller.ProjectController]
+2026-02-10 12:10:42.467 [http-nio-8081-exec-2] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.project.controller.ProjectController.updateProject(java.lang.Long,com.example.ddoplus.project.dto.ProjectUpdateRequestDTO); target is of class [com.example.ddoplus.project.controller.ProjectController]
+2026-02-10 12:10:42.469 [http-nio-8081-exec-2] INFO  c.e.d.project.service.ProjectService - Updating project with ID: 84
+2026-02-10 12:10:42.471 [http-nio-8081-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        p1_0.id,
+        p1_0."createdAt",
+        p1_0."createdById",
+        p1_0."FK_WTT_BusinessUnit_ID",
+        p1_0."FK_WTT_Currency_ID",
+        p1_0."FK_WTT_Customer_ID",
+        p1_0."FK_WTT_PaymentTerm_ID",
+        p1_0."isActive",
+        p1_0."locationCity",
+        p1_0."locationCountry",
+        p1_0.name,
+        p1_0."POC_email",
+        p1_0."POC_name",
+        p1_0."projectStatus",
+        p1_0."projectType",
+        p1_0."purchaseOrder",
+        p1_0."sowEndDate",
+        p1_0."updatedAt",
+        p1_0."updatedById" 
+    from
+        "WTT_Project" p1_0 
+    where
+        p1_0.id=?
+2026-02-10 12:10:42.508 [http-nio-8081-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        case 
+            when count(p1_0.id)>0 
+                then true 
+            else false 
+    end 
+from
+    "WTT_Project" p1_0 
+where
+    p1_0.name=? 
+    and (
+        ? is null 
+        or p1_0.id<>?
+    )
+2026-02-10 12:10:42.516 [http-nio-8081-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.id,
+        c1_0."createdAt",
+        c1_0."createdById",
+        c1_0.description,
+        c1_0."isActive",
+        c1_0.name,
+        c1_0."POC_from_sales",
+        c1_0."updatedAt",
+        c1_0."updatedById" 
+    from
+        "WTT_Customer" c1_0 
+    where
+        c1_0.id=?
+2026-02-10 12:10:42.522 [http-nio-8081-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        bu1_0.id,
+        bu1_0."BU_Owner",
+        bu1_0."createdAt",
+        bu1_0."createdById",
+        bu1_0."FK_WTT_BU_Sponsor_Employee",
+        bu1_0."FK_WTT_Employee_ID",
+        bu1_0."isActive",
+        bu1_0.name,
+        bu1_0."updatedAt",
+        bu1_0."updatedById" 
+    from
+        "WTT_BusinessUnit" bu1_0 
+    where
+        bu1_0.id=?
+2026-02-10 12:10:42.536 [http-nio-8081-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        pt1_0.id,
+        pt1_0."createdAt",
+        pt1_0."createdById",
+        pt1_0.description,
+        pt1_0.name,
+        pt1_0."updatedAt",
+        pt1_0."updatedById" 
+    from
+        "WTT_PaymentTerm" pt1_0 
+    where
+        pt1_0.id=?
+2026-02-10 12:10:42.550 [http-nio-8081-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.id,
+        c1_0."createdAt",
+        c1_0."createdById",
+        c1_0."INR_Equivalent",
+        c1_0."isActive",
+        c1_0.name,
+        c1_0.symbol,
+        c1_0."updatedAt",
+        c1_0."updatedById" 
+    from
+        "WTT_Currency" c1_0 
+    where
+        c1_0.id=?
+2026-02-10 12:10:42.565 [http-nio-8081-exec-2] INFO  c.e.d.project.service.ProjectService - Project updated successfully with ID: 84
+2026-02-10 12:10:42.567 [http-nio-8081-exec-2] DEBUG org.hibernate.SQL - 
+    update
+        "WTT_Project" 
+    set
+        "createdById"=?,
+        "FK_WTT_BusinessUnit_ID"=?,
+        "FK_WTT_Currency_ID"=?,
+        "FK_WTT_Customer_ID"=?,
+        "FK_WTT_PaymentTerm_ID"=?,
+        "isActive"=?,
+        "locationCity"=?,
+        "locationCountry"=?,
+        name=?,
+        "POC_email"=?,
+        "POC_name"=?,
+        "projectStatus"=?,
+        "projectType"=?,
+        "purchaseOrder"=?,
+        "sowEndDate"=?,
+        "updatedAt"=?,
+        "updatedById"=? 
+    where
+        id=?
+2026-02-10 12:10:42.633 [http-nio-8081-exec-2] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:10:42.634 [http-nio-8081-exec-2] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [com.example.ddoplus.project.dto.ProjectResponseDTO@4bfc2757]
+2026-02-10 12:10:42.636 [http-nio-8081-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:10:42.667 [http-nio-8081-exec-8] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/projects
+2026-02-10 12:10:42.692 [http-nio-8081-exec-8] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:10:42.719 [http-nio-8081-exec-8] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/projects
+2026-02-10 12:10:42.721 [http-nio-8081-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/api/projects", parameters={}
+2026-02-10 12:10:42.722 [http-nio-8081-exec-8] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.project.controller.ProjectController#getProjects(Long, String, Long, Long)
+2026-02-10 12:10:42.732 [http-nio-8081-exec-8] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.project.controller.ProjectController.getProjects(java.lang.Long,java.lang.String,java.lang.Long,java.lang.Long); target is of class [com.example.ddoplus.project.controller.ProjectController]
+2026-02-10 12:10:42.733 [http-nio-8081-exec-8] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.project.controller.ProjectController.getProjects(java.lang.Long,java.lang.String,java.lang.Long,java.lang.Long); target is of class [com.example.ddoplus.project.controller.ProjectController]
+2026-02-10 12:10:42.736 [http-nio-8081-exec-8] DEBUG org.hibernate.SQL - 
+    SELECT
+        p.id,
+        p.name,
+        p."purchaseOrder",
+        p."sowEndDate",
+        p."FK_WTT_Customer_ID",
+        p."FK_WTT_BusinessUnit_ID",
+        p."locationCity",
+        p."locationCountry",
+        p."POC_name",
+        p."POC_email",
+        p."projectType",
+        p."FK_WTT_PaymentTerm_ID",
+        p."FK_WTT_Currency_ID",
+        p."projectStatus",
+        p."isActive",
+        p."createdById",
+        p."updatedById",
+        p."createdAt",
+        p."updatedAt" 
+    FROM
+        "WTT_Project" p 
+    WHERE
+        (
+            ? IS NULL 
+            OR p.id = ?
+        ) 
+        AND (
+            ? IS NULL 
+            OR p."projectStatus" = ?
+        ) 
+        AND (
+            ? IS NULL 
+            OR p."FK_WTT_Customer_ID" = ?
+        ) 
+        AND (
+            ? IS NULL 
+            OR p."FK_WTT_BusinessUnit_ID" = ?
+        )
+2026-02-10 12:10:42.853 [http-nio-8081-exec-8] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:10:42.853 [http-nio-8081-exec-8] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [[com.example.ddoplus.project.dto.ProjectResponseDTO@2f9ec66c, com.example.ddoplus.project.dto.Projec (truncated)...]
+2026-02-10 12:10:42.864 [http-nio-8081-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:10:42.866 [http-nio-8081-exec-10] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/projects
+2026-02-10 12:10:42.892 [http-nio-8081-exec-10] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:10:42.901 [http-nio-8081-exec-10] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/projects
+2026-02-10 12:10:42.903 [http-nio-8081-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/api/projects", parameters={}
+2026-02-10 12:10:42.903 [http-nio-8081-exec-10] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.project.controller.ProjectController#getProjects(Long, String, Long, Long)
+2026-02-10 12:10:42.904 [http-nio-8081-exec-10] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.project.controller.ProjectController.getProjects(java.lang.Long,java.lang.String,java.lang.Long,java.lang.Long); target is of class [com.example.ddoplus.project.controller.ProjectController]
+2026-02-10 12:10:42.907 [http-nio-8081-exec-10] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.project.controller.ProjectController.getProjects(java.lang.Long,java.lang.String,java.lang.Long,java.lang.Long); target is of class [com.example.ddoplus.project.controller.ProjectController]
+2026-02-10 12:10:42.929 [http-nio-8081-exec-10] DEBUG org.hibernate.SQL - 
+    SELECT
+        p.id,
+        p.name,
+        p."purchaseOrder",
+        p."sowEndDate",
+        p."FK_WTT_Customer_ID",
+        p."FK_WTT_BusinessUnit_ID",
+        p."locationCity",
+        p."locationCountry",
+        p."POC_name",
+        p."POC_email",
+        p."projectType",
+        p."FK_WTT_PaymentTerm_ID",
+        p."FK_WTT_Currency_ID",
+        p."projectStatus",
+        p."isActive",
+        p."createdById",
+        p."updatedById",
+        p."createdAt",
+        p."updatedAt" 
+    FROM
+        "WTT_Project" p 
+    WHERE
+        (
+            ? IS NULL 
+            OR p.id = ?
+        ) 
+        AND (
+            ? IS NULL 
+            OR p."projectStatus" = ?
+        ) 
+        AND (
+            ? IS NULL 
+            OR p."FK_WTT_Customer_ID" = ?
+        ) 
+        AND (
+            ? IS NULL 
+            OR p."FK_WTT_BusinessUnit_ID" = ?
+        )
+2026-02-10 12:10:42.947 [http-nio-8081-exec-10] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:10:42.947 [http-nio-8081-exec-10] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [[com.example.ddoplus.project.dto.ProjectResponseDTO@bbd0201, com.example.ddoplus.project.dto.Project (truncated)...]
+2026-02-10 12:10:42.951 [http-nio-8081-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:11:00.006 [spring-session-1] ERROR o.s.s.s.TaskUtils$LoggingErrorHandler - Unexpected error occurred in scheduled task
+org.springframework.jdbc.BadSqlGrammarException: PreparedStatementCallback; bad SQL grammar [DELETE FROM SPRING_SESSION
+WHERE EXPIRY_TIME < ?
+]
+	at org.springframework.jdbc.support.SQLErrorCodeSQLExceptionTranslator.doTranslate(SQLErrorCodeSQLExceptionTranslator.java:246)
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:107)
+	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1556)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:972)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1016)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1026)
+	at org.springframework.session.jdbc.JdbcIndexedSessionRepository.lambda$cleanUpExpiredSessions$8(JdbcIndexedSessionRepository.java:649)
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
+	at org.springframework.session.jdbc.JdbcIndexedSessionRepository.cleanUpExpiredSessions(JdbcIndexedSessionRepository.java:648)
+	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54)
+	at org.springframework.scheduling.concurrent.ReschedulingRunnable.run(ReschedulingRunnable.java:96)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+Caused by: org.postgresql.util.PSQLException: ERROR: relation "spring_session" does not exist
+  Position: 13
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2736)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2421)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:372)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:525)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:435)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:196)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:157)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeUpdate(ProxyPreparedStatement.java:61)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeUpdate(HikariProxyPreparedStatement.java)
+	at org.springframework.jdbc.core.JdbcTemplate.lambda$update$2(JdbcTemplate.java:977)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:658)
+	... 14 common frames omitted
+2026-02-10 12:12:00.014 [spring-session-1] ERROR o.s.s.s.TaskUtils$LoggingErrorHandler - Unexpected error occurred in scheduled task
+org.springframework.jdbc.BadSqlGrammarException: PreparedStatementCallback; bad SQL grammar [DELETE FROM SPRING_SESSION
+WHERE EXPIRY_TIME < ?
+]
+	at org.springframework.jdbc.support.SQLErrorCodeSQLExceptionTranslator.doTranslate(SQLErrorCodeSQLExceptionTranslator.java:246)
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:107)
+	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1556)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:972)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1016)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1026)
+	at org.springframework.session.jdbc.JdbcIndexedSessionRepository.lambda$cleanUpExpiredSessions$8(JdbcIndexedSessionRepository.java:649)
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
+	at org.springframework.session.jdbc.JdbcIndexedSessionRepository.cleanUpExpiredSessions(JdbcIndexedSessionRepository.java:648)
+	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54)
+	at org.springframework.scheduling.concurrent.ReschedulingRunnable.run(ReschedulingRunnable.java:96)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+Caused by: org.postgresql.util.PSQLException: ERROR: relation "spring_session" does not exist
+  Position: 13
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2736)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2421)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:372)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:525)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:435)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:196)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:157)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeUpdate(ProxyPreparedStatement.java:61)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeUpdate(HikariProxyPreparedStatement.java)
+	at org.springframework.jdbc.core.JdbcTemplate.lambda$update$2(JdbcTemplate.java:977)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:658)
+	... 14 common frames omitted
+2026-02-10 12:12:46.614 [http-nio-8081-exec-3] DEBUG o.s.security.web.FilterChainProxy - Securing PUT /api/projects/84
+2026-02-10 12:12:46.620 [http-nio-8081-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:12:46.624 [http-nio-8081-exec-3] DEBUG o.s.security.web.FilterChainProxy - Secured PUT /api/projects/84
+2026-02-10 12:12:46.625 [http-nio-8081-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - PUT "/api/projects/84", parameters={}
+2026-02-10 12:12:46.625 [http-nio-8081-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.project.controller.ProjectController#updateProject(Long, ProjectUpdateRequestDTO)
+2026-02-10 12:12:46.627 [http-nio-8081-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Read "application/json;charset=UTF-8" to [com.example.ddoplus.project.dto.ProjectUpdateRequestDTO@3267887]
+2026-02-10 12:12:46.627 [http-nio-8081-exec-3] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.project.controller.ProjectController.updateProject(java.lang.Long,com.example.ddoplus.project.dto.ProjectUpdateRequestDTO); target is of class [com.example.ddoplus.project.controller.ProjectController]
+2026-02-10 12:12:46.628 [http-nio-8081-exec-3] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.project.controller.ProjectController.updateProject(java.lang.Long,com.example.ddoplus.project.dto.ProjectUpdateRequestDTO); target is of class [com.example.ddoplus.project.controller.ProjectController]
+2026-02-10 12:12:46.628 [http-nio-8081-exec-3] INFO  c.e.d.project.service.ProjectService - Updating project with ID: 84
+2026-02-10 12:12:46.629 [http-nio-8081-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        p1_0.id,
+        p1_0."createdAt",
+        p1_0."createdById",
+        p1_0."FK_WTT_BusinessUnit_ID",
+        p1_0."FK_WTT_Currency_ID",
+        p1_0."FK_WTT_Customer_ID",
+        p1_0."FK_WTT_PaymentTerm_ID",
+        p1_0."isActive",
+        p1_0."locationCity",
+        p1_0."locationCountry",
+        p1_0.name,
+        p1_0."POC_email",
+        p1_0."POC_name",
+        p1_0."projectStatus",
+        p1_0."projectType",
+        p1_0."purchaseOrder",
+        p1_0."sowEndDate",
+        p1_0."updatedAt",
+        p1_0."updatedById" 
+    from
+        "WTT_Project" p1_0 
+    where
+        p1_0.id=?
+2026-02-10 12:12:46.633 [http-nio-8081-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        case 
+            when count(p1_0.id)>0 
+                then true 
+            else false 
+    end 
+from
+    "WTT_Project" p1_0 
+where
+    p1_0.name=? 
+    and (
+        ? is null 
+        or p1_0.id<>?
+    )
+2026-02-10 12:12:46.639 [http-nio-8081-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.id,
+        c1_0."createdAt",
+        c1_0."createdById",
+        c1_0.description,
+        c1_0."isActive",
+        c1_0.name,
+        c1_0."POC_from_sales",
+        c1_0."updatedAt",
+        c1_0."updatedById" 
+    from
+        "WTT_Customer" c1_0 
+    where
+        c1_0.id=?
+2026-02-10 12:12:46.647 [http-nio-8081-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        bu1_0.id,
+        bu1_0."BU_Owner",
+        bu1_0."createdAt",
+        bu1_0."createdById",
+        bu1_0."FK_WTT_BU_Sponsor_Employee",
+        bu1_0."FK_WTT_Employee_ID",
+        bu1_0."isActive",
+        bu1_0.name,
+        bu1_0."updatedAt",
+        bu1_0."updatedById" 
+    from
+        "WTT_BusinessUnit" bu1_0 
+    where
+        bu1_0.id=?
+2026-02-10 12:12:46.672 [http-nio-8081-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        pt1_0.id,
+        pt1_0."createdAt",
+        pt1_0."createdById",
+        pt1_0.description,
+        pt1_0.name,
+        pt1_0."updatedAt",
+        pt1_0."updatedById" 
+    from
+        "WTT_PaymentTerm" pt1_0 
+    where
+        pt1_0.id=?
+2026-02-10 12:12:46.700 [http-nio-8081-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.id,
+        c1_0."createdAt",
+        c1_0."createdById",
+        c1_0."INR_Equivalent",
+        c1_0."isActive",
+        c1_0.name,
+        c1_0.symbol,
+        c1_0."updatedAt",
+        c1_0."updatedById" 
+    from
+        "WTT_Currency" c1_0 
+    where
+        c1_0.id=?
+2026-02-10 12:12:46.717 [http-nio-8081-exec-3] INFO  c.e.d.project.service.ProjectService - Project updated successfully with ID: 84
+2026-02-10 12:12:46.723 [http-nio-8081-exec-3] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:12:46.724 [http-nio-8081-exec-3] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [com.example.ddoplus.project.dto.ProjectResponseDTO@37169c8f]
+2026-02-10 12:12:46.727 [http-nio-8081-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:12:46.751 [http-nio-8081-exec-1] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/projects
+2026-02-10 12:12:46.768 [http-nio-8081-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:12:46.779 [http-nio-8081-exec-1] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/projects
+2026-02-10 12:12:46.779 [http-nio-8081-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/api/projects", parameters={}
+2026-02-10 12:12:46.779 [http-nio-8081-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.project.controller.ProjectController#getProjects(Long, String, Long, Long)
+2026-02-10 12:12:46.785 [http-nio-8081-exec-1] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.project.controller.ProjectController.getProjects(java.lang.Long,java.lang.String,java.lang.Long,java.lang.Long); target is of class [com.example.ddoplus.project.controller.ProjectController]
+2026-02-10 12:12:46.787 [http-nio-8081-exec-1] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.project.controller.ProjectController.getProjects(java.lang.Long,java.lang.String,java.lang.Long,java.lang.Long); target is of class [com.example.ddoplus.project.controller.ProjectController]
+2026-02-10 12:12:46.795 [http-nio-8081-exec-1] DEBUG org.hibernate.SQL - 
+    SELECT
+        p.id,
+        p.name,
+        p."purchaseOrder",
+        p."sowEndDate",
+        p."FK_WTT_Customer_ID",
+        p."FK_WTT_BusinessUnit_ID",
+        p."locationCity",
+        p."locationCountry",
+        p."POC_name",
+        p."POC_email",
+        p."projectType",
+        p."FK_WTT_PaymentTerm_ID",
+        p."FK_WTT_Currency_ID",
+        p."projectStatus",
+        p."isActive",
+        p."createdById",
+        p."updatedById",
+        p."createdAt",
+        p."updatedAt" 
+    FROM
+        "WTT_Project" p 
+    WHERE
+        (
+            ? IS NULL 
+            OR p.id = ?
+        ) 
+        AND (
+            ? IS NULL 
+            OR p."projectStatus" = ?
+        ) 
+        AND (
+            ? IS NULL 
+            OR p."FK_WTT_Customer_ID" = ?
+        ) 
+        AND (
+            ? IS NULL 
+            OR p."FK_WTT_BusinessUnit_ID" = ?
+        )
+2026-02-10 12:12:46.812 [http-nio-8081-exec-1] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:12:46.813 [http-nio-8081-exec-1] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [[com.example.ddoplus.project.dto.ProjectResponseDTO@15b21999, com.example.ddoplus.project.dto.Projec (truncated)...]
+2026-02-10 12:12:46.822 [http-nio-8081-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:12:46.825 [http-nio-8081-exec-2] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/projects
+2026-02-10 12:12:46.845 [http-nio-8081-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:12:46.854 [http-nio-8081-exec-2] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/projects
+2026-02-10 12:12:46.855 [http-nio-8081-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/api/projects", parameters={}
+2026-02-10 12:12:46.858 [http-nio-8081-exec-2] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.project.controller.ProjectController#getProjects(Long, String, Long, Long)
+2026-02-10 12:12:46.862 [http-nio-8081-exec-2] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.project.controller.ProjectController.getProjects(java.lang.Long,java.lang.String,java.lang.Long,java.lang.Long); target is of class [com.example.ddoplus.project.controller.ProjectController]
+2026-02-10 12:12:46.865 [http-nio-8081-exec-2] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.project.controller.ProjectController.getProjects(java.lang.Long,java.lang.String,java.lang.Long,java.lang.Long); target is of class [com.example.ddoplus.project.controller.ProjectController]
+2026-02-10 12:12:46.944 [http-nio-8081-exec-2] DEBUG org.hibernate.SQL - 
+    SELECT
+        p.id,
+        p.name,
+        p."purchaseOrder",
+        p."sowEndDate",
+        p."FK_WTT_Customer_ID",
+        p."FK_WTT_BusinessUnit_ID",
+        p."locationCity",
+        p."locationCountry",
+        p."POC_name",
+        p."POC_email",
+        p."projectType",
+        p."FK_WTT_PaymentTerm_ID",
+        p."FK_WTT_Currency_ID",
+        p."projectStatus",
+        p."isActive",
+        p."createdById",
+        p."updatedById",
+        p."createdAt",
+        p."updatedAt" 
+    FROM
+        "WTT_Project" p 
+    WHERE
+        (
+            ? IS NULL 
+            OR p.id = ?
+        ) 
+        AND (
+            ? IS NULL 
+            OR p."projectStatus" = ?
+        ) 
+        AND (
+            ? IS NULL 
+            OR p."FK_WTT_Customer_ID" = ?
+        ) 
+        AND (
+            ? IS NULL 
+            OR p."FK_WTT_BusinessUnit_ID" = ?
+        )
+2026-02-10 12:12:46.969 [http-nio-8081-exec-2] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:12:46.972 [http-nio-8081-exec-2] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [[com.example.ddoplus.project.dto.ProjectResponseDTO@48e09704, com.example.ddoplus.project.dto.Projec (truncated)...]
+2026-02-10 12:12:47.001 [http-nio-8081-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:13:00.007 [spring-session-1] ERROR o.s.s.s.TaskUtils$LoggingErrorHandler - Unexpected error occurred in scheduled task
+org.springframework.jdbc.BadSqlGrammarException: PreparedStatementCallback; bad SQL grammar [DELETE FROM SPRING_SESSION
+WHERE EXPIRY_TIME < ?
+]
+	at org.springframework.jdbc.support.SQLErrorCodeSQLExceptionTranslator.doTranslate(SQLErrorCodeSQLExceptionTranslator.java:246)
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:107)
+	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1556)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:972)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1016)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1026)
+	at org.springframework.session.jdbc.JdbcIndexedSessionRepository.lambda$cleanUpExpiredSessions$8(JdbcIndexedSessionRepository.java:649)
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
+	at org.springframework.session.jdbc.JdbcIndexedSessionRepository.cleanUpExpiredSessions(JdbcIndexedSessionRepository.java:648)
+	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54)
+	at org.springframework.scheduling.concurrent.ReschedulingRunnable.run(ReschedulingRunnable.java:96)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+Caused by: org.postgresql.util.PSQLException: ERROR: relation "spring_session" does not exist
+  Position: 13
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2736)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2421)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:372)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:525)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:435)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:196)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:157)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeUpdate(ProxyPreparedStatement.java:61)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeUpdate(HikariProxyPreparedStatement.java)
+	at org.springframework.jdbc.core.JdbcTemplate.lambda$update$2(JdbcTemplate.java:977)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:658)
+	... 14 common frames omitted
+2026-02-10 12:14:00.005 [spring-session-1] ERROR o.s.s.s.TaskUtils$LoggingErrorHandler - Unexpected error occurred in scheduled task
+org.springframework.jdbc.BadSqlGrammarException: PreparedStatementCallback; bad SQL grammar [DELETE FROM SPRING_SESSION
+WHERE EXPIRY_TIME < ?
+]
+	at org.springframework.jdbc.support.SQLErrorCodeSQLExceptionTranslator.doTranslate(SQLErrorCodeSQLExceptionTranslator.java:246)
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:107)
+	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1556)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:972)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1016)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1026)
+	at org.springframework.session.jdbc.JdbcIndexedSessionRepository.lambda$cleanUpExpiredSessions$8(JdbcIndexedSessionRepository.java:649)
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
+	at org.springframework.session.jdbc.JdbcIndexedSessionRepository.cleanUpExpiredSessions(JdbcIndexedSessionRepository.java:648)
+	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54)
+	at org.springframework.scheduling.concurrent.ReschedulingRunnable.run(ReschedulingRunnable.java:96)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+Caused by: org.postgresql.util.PSQLException: ERROR: relation "spring_session" does not exist
+  Position: 13
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2736)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2421)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:372)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:525)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:435)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:196)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:157)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeUpdate(ProxyPreparedStatement.java:61)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeUpdate(HikariProxyPreparedStatement.java)
+	at org.springframework.jdbc.core.JdbcTemplate.lambda$update$2(JdbcTemplate.java:977)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:658)
+	... 14 common frames omitted
+2026-02-10 12:14:25.593 [http-nio-8081-exec-7] DEBUG o.s.security.web.FilterChainProxy - Securing PUT /api/projects/84
+2026-02-10 12:14:25.604 [http-nio-8081-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:14:25.607 [http-nio-8081-exec-7] DEBUG o.s.security.web.FilterChainProxy - Secured PUT /api/projects/84
+2026-02-10 12:14:25.607 [http-nio-8081-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - PUT "/api/projects/84", parameters={}
+2026-02-10 12:14:25.612 [http-nio-8081-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.project.controller.ProjectController#updateProject(Long, ProjectUpdateRequestDTO)
+2026-02-10 12:14:25.615 [http-nio-8081-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Read "application/json;charset=UTF-8" to [com.example.ddoplus.project.dto.ProjectUpdateRequestDTO@439f291f]
+2026-02-10 12:14:25.617 [http-nio-8081-exec-7] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.project.controller.ProjectController.updateProject(java.lang.Long,com.example.ddoplus.project.dto.ProjectUpdateRequestDTO); target is of class [com.example.ddoplus.project.controller.ProjectController]
+2026-02-10 12:14:25.621 [http-nio-8081-exec-7] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.project.controller.ProjectController.updateProject(java.lang.Long,com.example.ddoplus.project.dto.ProjectUpdateRequestDTO); target is of class [com.example.ddoplus.project.controller.ProjectController]
+2026-02-10 12:14:25.623 [http-nio-8081-exec-7] INFO  c.e.d.project.service.ProjectService - Updating project with ID: 84
+2026-02-10 12:14:25.624 [http-nio-8081-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        p1_0.id,
+        p1_0."createdAt",
+        p1_0."createdById",
+        p1_0."FK_WTT_BusinessUnit_ID",
+        p1_0."FK_WTT_Currency_ID",
+        p1_0."FK_WTT_Customer_ID",
+        p1_0."FK_WTT_PaymentTerm_ID",
+        p1_0."isActive",
+        p1_0."locationCity",
+        p1_0."locationCountry",
+        p1_0.name,
+        p1_0."POC_email",
+        p1_0."POC_name",
+        p1_0."projectStatus",
+        p1_0."projectType",
+        p1_0."purchaseOrder",
+        p1_0."sowEndDate",
+        p1_0."updatedAt",
+        p1_0."updatedById" 
+    from
+        "WTT_Project" p1_0 
+    where
+        p1_0.id=?
+2026-02-10 12:14:25.635 [http-nio-8081-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        case 
+            when count(p1_0.id)>0 
+                then true 
+            else false 
+    end 
+from
+    "WTT_Project" p1_0 
+where
+    p1_0.name=? 
+    and (
+        ? is null 
+        or p1_0.id<>?
+    )
+2026-02-10 12:14:25.637 [http-nio-8081-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.id,
+        c1_0."createdAt",
+        c1_0."createdById",
+        c1_0.description,
+        c1_0."isActive",
+        c1_0.name,
+        c1_0."POC_from_sales",
+        c1_0."updatedAt",
+        c1_0."updatedById" 
+    from
+        "WTT_Customer" c1_0 
+    where
+        c1_0.id=?
+2026-02-10 12:14:25.640 [http-nio-8081-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        bu1_0.id,
+        bu1_0."BU_Owner",
+        bu1_0."createdAt",
+        bu1_0."createdById",
+        bu1_0."FK_WTT_BU_Sponsor_Employee",
+        bu1_0."FK_WTT_Employee_ID",
+        bu1_0."isActive",
+        bu1_0.name,
+        bu1_0."updatedAt",
+        bu1_0."updatedById" 
+    from
+        "WTT_BusinessUnit" bu1_0 
+    where
+        bu1_0.id=?
+2026-02-10 12:14:25.647 [http-nio-8081-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        pt1_0.id,
+        pt1_0."createdAt",
+        pt1_0."createdById",
+        pt1_0.description,
+        pt1_0.name,
+        pt1_0."updatedAt",
+        pt1_0."updatedById" 
+    from
+        "WTT_PaymentTerm" pt1_0 
+    where
+        pt1_0.id=?
+2026-02-10 12:14:25.656 [http-nio-8081-exec-7] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.id,
+        c1_0."createdAt",
+        c1_0."createdById",
+        c1_0."INR_Equivalent",
+        c1_0."isActive",
+        c1_0.name,
+        c1_0.symbol,
+        c1_0."updatedAt",
+        c1_0."updatedById" 
+    from
+        "WTT_Currency" c1_0 
+    where
+        c1_0.id=?
+2026-02-10 12:14:25.666 [http-nio-8081-exec-7] INFO  c.e.d.project.service.ProjectService - Project updated successfully with ID: 84
+2026-02-10 12:14:25.668 [http-nio-8081-exec-7] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:14:25.668 [http-nio-8081-exec-7] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [com.example.ddoplus.project.dto.ProjectResponseDTO@77852078]
+2026-02-10 12:14:25.669 [http-nio-8081-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:14:25.700 [http-nio-8081-exec-4] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/projects
+2026-02-10 12:14:25.705 [http-nio-8081-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:14:25.707 [http-nio-8081-exec-4] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/projects
+2026-02-10 12:14:25.707 [http-nio-8081-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/api/projects", parameters={}
+2026-02-10 12:14:25.709 [http-nio-8081-exec-4] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.project.controller.ProjectController#getProjects(Long, String, Long, Long)
+2026-02-10 12:14:25.713 [http-nio-8081-exec-4] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.project.controller.ProjectController.getProjects(java.lang.Long,java.lang.String,java.lang.Long,java.lang.Long); target is of class [com.example.ddoplus.project.controller.ProjectController]
+2026-02-10 12:14:25.713 [http-nio-8081-exec-4] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.project.controller.ProjectController.getProjects(java.lang.Long,java.lang.String,java.lang.Long,java.lang.Long); target is of class [com.example.ddoplus.project.controller.ProjectController]
+2026-02-10 12:14:25.715 [http-nio-8081-exec-4] DEBUG org.hibernate.SQL - 
+    SELECT
+        p.id,
+        p.name,
+        p."purchaseOrder",
+        p."sowEndDate",
+        p."FK_WTT_Customer_ID",
+        p."FK_WTT_BusinessUnit_ID",
+        p."locationCity",
+        p."locationCountry",
+        p."POC_name",
+        p."POC_email",
+        p."projectType",
+        p."FK_WTT_PaymentTerm_ID",
+        p."FK_WTT_Currency_ID",
+        p."projectStatus",
+        p."isActive",
+        p."createdById",
+        p."updatedById",
+        p."createdAt",
+        p."updatedAt" 
+    FROM
+        "WTT_Project" p 
+    WHERE
+        (
+            ? IS NULL 
+            OR p.id = ?
+        ) 
+        AND (
+            ? IS NULL 
+            OR p."projectStatus" = ?
+        ) 
+        AND (
+            ? IS NULL 
+            OR p."FK_WTT_Customer_ID" = ?
+        ) 
+        AND (
+            ? IS NULL 
+            OR p."FK_WTT_BusinessUnit_ID" = ?
+        )
+2026-02-10 12:14:25.752 [http-nio-8081-exec-4] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:14:25.763 [http-nio-8081-exec-4] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [[com.example.ddoplus.project.dto.ProjectResponseDTO@1abb7d54, com.example.ddoplus.project.dto.Projec (truncated)...]
+2026-02-10 12:14:25.783 [http-nio-8081-exec-6] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/projects
+2026-02-10 12:14:25.782 [http-nio-8081-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:14:25.806 [http-nio-8081-exec-6] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:14:25.815 [http-nio-8081-exec-6] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/projects
+2026-02-10 12:14:25.816 [http-nio-8081-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/api/projects", parameters={}
+2026-02-10 12:14:25.818 [http-nio-8081-exec-6] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.project.controller.ProjectController#getProjects(Long, String, Long, Long)
+2026-02-10 12:14:25.822 [http-nio-8081-exec-6] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.project.controller.ProjectController.getProjects(java.lang.Long,java.lang.String,java.lang.Long,java.lang.Long); target is of class [com.example.ddoplus.project.controller.ProjectController]
+2026-02-10 12:14:25.823 [http-nio-8081-exec-6] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.project.controller.ProjectController.getProjects(java.lang.Long,java.lang.String,java.lang.Long,java.lang.Long); target is of class [com.example.ddoplus.project.controller.ProjectController]
+2026-02-10 12:14:25.833 [http-nio-8081-exec-6] DEBUG org.hibernate.SQL - 
+    SELECT
+        p.id,
+        p.name,
+        p."purchaseOrder",
+        p."sowEndDate",
+        p."FK_WTT_Customer_ID",
+        p."FK_WTT_BusinessUnit_ID",
+        p."locationCity",
+        p."locationCountry",
+        p."POC_name",
+        p."POC_email",
+        p."projectType",
+        p."FK_WTT_PaymentTerm_ID",
+        p."FK_WTT_Currency_ID",
+        p."projectStatus",
+        p."isActive",
+        p."createdById",
+        p."updatedById",
+        p."createdAt",
+        p."updatedAt" 
+    FROM
+        "WTT_Project" p 
+    WHERE
+        (
+            ? IS NULL 
+            OR p.id = ?
+        ) 
+        AND (
+            ? IS NULL 
+            OR p."projectStatus" = ?
+        ) 
+        AND (
+            ? IS NULL 
+            OR p."FK_WTT_Customer_ID" = ?
+        ) 
+        AND (
+            ? IS NULL 
+            OR p."FK_WTT_BusinessUnit_ID" = ?
+        )
+2026-02-10 12:14:25.847 [http-nio-8081-exec-6] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:14:25.848 [http-nio-8081-exec-6] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [[com.example.ddoplus.project.dto.ProjectResponseDTO@1f7479c0, com.example.ddoplus.project.dto.Projec (truncated)...]
+2026-02-10 12:14:25.869 [http-nio-8081-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:15:00.013 [spring-session-1] ERROR o.s.s.s.TaskUtils$LoggingErrorHandler - Unexpected error occurred in scheduled task
+org.springframework.jdbc.BadSqlGrammarException: PreparedStatementCallback; bad SQL grammar [DELETE FROM SPRING_SESSION
+WHERE EXPIRY_TIME < ?
+]
+	at org.springframework.jdbc.support.SQLErrorCodeSQLExceptionTranslator.doTranslate(SQLErrorCodeSQLExceptionTranslator.java:246)
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:107)
+	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1556)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:972)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1016)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1026)
+	at org.springframework.session.jdbc.JdbcIndexedSessionRepository.lambda$cleanUpExpiredSessions$8(JdbcIndexedSessionRepository.java:649)
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
+	at org.springframework.session.jdbc.JdbcIndexedSessionRepository.cleanUpExpiredSessions(JdbcIndexedSessionRepository.java:648)
+	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54)
+	at org.springframework.scheduling.concurrent.ReschedulingRunnable.run(ReschedulingRunnable.java:96)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+Caused by: org.postgresql.util.PSQLException: ERROR: relation "spring_session" does not exist
+  Position: 13
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2736)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2421)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:372)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:525)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:435)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:196)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:157)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeUpdate(ProxyPreparedStatement.java:61)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeUpdate(HikariProxyPreparedStatement.java)
+	at org.springframework.jdbc.core.JdbcTemplate.lambda$update$2(JdbcTemplate.java:977)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:658)
+	... 14 common frames omitted
+2026-02-10 12:16:00.014 [spring-session-1] ERROR o.s.s.s.TaskUtils$LoggingErrorHandler - Unexpected error occurred in scheduled task
+org.springframework.jdbc.BadSqlGrammarException: PreparedStatementCallback; bad SQL grammar [DELETE FROM SPRING_SESSION
+WHERE EXPIRY_TIME < ?
+]
+	at org.springframework.jdbc.support.SQLErrorCodeSQLExceptionTranslator.doTranslate(SQLErrorCodeSQLExceptionTranslator.java:246)
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:107)
+	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1556)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:972)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1016)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1026)
+	at org.springframework.session.jdbc.JdbcIndexedSessionRepository.lambda$cleanUpExpiredSessions$8(JdbcIndexedSessionRepository.java:649)
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
+	at org.springframework.session.jdbc.JdbcIndexedSessionRepository.cleanUpExpiredSessions(JdbcIndexedSessionRepository.java:648)
+	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54)
+	at org.springframework.scheduling.concurrent.ReschedulingRunnable.run(ReschedulingRunnable.java:96)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+Caused by: org.postgresql.util.PSQLException: ERROR: relation "spring_session" does not exist
+  Position: 13
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2736)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2421)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:372)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:525)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:435)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:196)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:157)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeUpdate(ProxyPreparedStatement.java:61)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeUpdate(HikariProxyPreparedStatement.java)
+	at org.springframework.jdbc.core.JdbcTemplate.lambda$update$2(JdbcTemplate.java:977)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:658)
+	... 14 common frames omitted
+2026-02-10 12:16:44.210 [http-nio-8081-exec-3] DEBUG o.s.security.web.FilterChainProxy - Securing PUT /api/projects/84
+2026-02-10 12:16:44.240 [http-nio-8081-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:16:44.313 [http-nio-8081-exec-3] DEBUG o.s.security.web.FilterChainProxy - Secured PUT /api/projects/84
+2026-02-10 12:16:44.317 [http-nio-8081-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - PUT "/api/projects/84", parameters={}
+2026-02-10 12:16:44.321 [http-nio-8081-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.project.controller.ProjectController#updateProject(Long, ProjectUpdateRequestDTO)
+2026-02-10 12:16:44.331 [http-nio-8081-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Read "application/json;charset=UTF-8" to [com.example.ddoplus.project.dto.ProjectUpdateRequestDTO@1e9c5e12]
+2026-02-10 12:16:44.333 [http-nio-8081-exec-3] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.project.controller.ProjectController.updateProject(java.lang.Long,com.example.ddoplus.project.dto.ProjectUpdateRequestDTO); target is of class [com.example.ddoplus.project.controller.ProjectController]
+2026-02-10 12:16:44.334 [http-nio-8081-exec-3] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.project.controller.ProjectController.updateProject(java.lang.Long,com.example.ddoplus.project.dto.ProjectUpdateRequestDTO); target is of class [com.example.ddoplus.project.controller.ProjectController]
+2026-02-10 12:16:44.336 [http-nio-8081-exec-3] INFO  c.e.d.project.service.ProjectService - Updating project with ID: 84
+2026-02-10 12:16:44.340 [http-nio-8081-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        p1_0.id,
+        p1_0."createdAt",
+        p1_0."createdById",
+        p1_0."FK_WTT_BusinessUnit_ID",
+        p1_0."FK_WTT_Currency_ID",
+        p1_0."FK_WTT_Customer_ID",
+        p1_0."FK_WTT_PaymentTerm_ID",
+        p1_0."isActive",
+        p1_0."locationCity",
+        p1_0."locationCountry",
+        p1_0.name,
+        p1_0."POC_email",
+        p1_0."POC_name",
+        p1_0."projectStatus",
+        p1_0."projectType",
+        p1_0."purchaseOrder",
+        p1_0."sowEndDate",
+        p1_0."updatedAt",
+        p1_0."updatedById" 
+    from
+        "WTT_Project" p1_0 
+    where
+        p1_0.id=?
+2026-02-10 12:16:44.359 [http-nio-8081-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        case 
+            when count(p1_0.id)>0 
+                then true 
+            else false 
+    end 
+from
+    "WTT_Project" p1_0 
+where
+    p1_0.name=? 
+    and (
+        ? is null 
+        or p1_0.id<>?
+    )
+2026-02-10 12:16:44.369 [http-nio-8081-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.id,
+        c1_0."createdAt",
+        c1_0."createdById",
+        c1_0.description,
+        c1_0."isActive",
+        c1_0.name,
+        c1_0."POC_from_sales",
+        c1_0."updatedAt",
+        c1_0."updatedById" 
+    from
+        "WTT_Customer" c1_0 
+    where
+        c1_0.id=?
+2026-02-10 12:16:44.387 [http-nio-8081-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        bu1_0.id,
+        bu1_0."BU_Owner",
+        bu1_0."createdAt",
+        bu1_0."createdById",
+        bu1_0."FK_WTT_BU_Sponsor_Employee",
+        bu1_0."FK_WTT_Employee_ID",
+        bu1_0."isActive",
+        bu1_0.name,
+        bu1_0."updatedAt",
+        bu1_0."updatedById" 
+    from
+        "WTT_BusinessUnit" bu1_0 
+    where
+        bu1_0.id=?
+2026-02-10 12:16:44.438 [http-nio-8081-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        pt1_0.id,
+        pt1_0."createdAt",
+        pt1_0."createdById",
+        pt1_0.description,
+        pt1_0.name,
+        pt1_0."updatedAt",
+        pt1_0."updatedById" 
+    from
+        "WTT_PaymentTerm" pt1_0 
+    where
+        pt1_0.id=?
+2026-02-10 12:16:44.460 [http-nio-8081-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        c1_0.id,
+        c1_0."createdAt",
+        c1_0."createdById",
+        c1_0."INR_Equivalent",
+        c1_0."isActive",
+        c1_0.name,
+        c1_0.symbol,
+        c1_0."updatedAt",
+        c1_0."updatedById" 
+    from
+        "WTT_Currency" c1_0 
+    where
+        c1_0.id=?
+2026-02-10 12:16:44.475 [http-nio-8081-exec-3] INFO  c.e.d.project.service.ProjectService - Project updated successfully with ID: 84
+2026-02-10 12:16:44.487 [http-nio-8081-exec-3] DEBUG org.hibernate.SQL - 
+    update
+        "WTT_Project" 
+    set
+        "createdById"=?,
+        "FK_WTT_BusinessUnit_ID"=?,
+        "FK_WTT_Currency_ID"=?,
+        "FK_WTT_Customer_ID"=?,
+        "FK_WTT_PaymentTerm_ID"=?,
+        "isActive"=?,
+        "locationCity"=?,
+        "locationCountry"=?,
+        name=?,
+        "POC_email"=?,
+        "POC_name"=?,
+        "projectStatus"=?,
+        "projectType"=?,
+        "purchaseOrder"=?,
+        "sowEndDate"=?,
+        "updatedAt"=?,
+        "updatedById"=? 
+    where
+        id=?
+2026-02-10 12:16:44.535 [http-nio-8081-exec-3] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:16:44.537 [http-nio-8081-exec-3] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [com.example.ddoplus.project.dto.ProjectResponseDTO@6fb4d2db]
+2026-02-10 12:16:44.550 [http-nio-8081-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:16:44.584 [http-nio-8081-exec-1] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/projects
+2026-02-10 12:16:44.628 [http-nio-8081-exec-1] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:16:44.649 [http-nio-8081-exec-1] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/projects
+2026-02-10 12:16:44.649 [http-nio-8081-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/api/projects", parameters={}
+2026-02-10 12:16:44.650 [http-nio-8081-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.project.controller.ProjectController#getProjects(Long, String, Long, Long)
+2026-02-10 12:16:44.661 [http-nio-8081-exec-1] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.project.controller.ProjectController.getProjects(java.lang.Long,java.lang.String,java.lang.Long,java.lang.Long); target is of class [com.example.ddoplus.project.controller.ProjectController]
+2026-02-10 12:16:44.671 [http-nio-8081-exec-1] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.project.controller.ProjectController.getProjects(java.lang.Long,java.lang.String,java.lang.Long,java.lang.Long); target is of class [com.example.ddoplus.project.controller.ProjectController]
+2026-02-10 12:16:44.681 [http-nio-8081-exec-1] DEBUG org.hibernate.SQL - 
+    SELECT
+        p.id,
+        p.name,
+        p."purchaseOrder",
+        p."sowEndDate",
+        p."FK_WTT_Customer_ID",
+        p."FK_WTT_BusinessUnit_ID",
+        p."locationCity",
+        p."locationCountry",
+        p."POC_name",
+        p."POC_email",
+        p."projectType",
+        p."FK_WTT_PaymentTerm_ID",
+        p."FK_WTT_Currency_ID",
+        p."projectStatus",
+        p."isActive",
+        p."createdById",
+        p."updatedById",
+        p."createdAt",
+        p."updatedAt" 
+    FROM
+        "WTT_Project" p 
+    WHERE
+        (
+            ? IS NULL 
+            OR p.id = ?
+        ) 
+        AND (
+            ? IS NULL 
+            OR p."projectStatus" = ?
+        ) 
+        AND (
+            ? IS NULL 
+            OR p."FK_WTT_Customer_ID" = ?
+        ) 
+        AND (
+            ? IS NULL 
+            OR p."FK_WTT_BusinessUnit_ID" = ?
+        )
+2026-02-10 12:16:44.711 [http-nio-8081-exec-1] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:16:44.717 [http-nio-8081-exec-1] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [[com.example.ddoplus.project.dto.ProjectResponseDTO@11297b8b, com.example.ddoplus.project.dto.Projec (truncated)...]
+2026-02-10 12:16:44.771 [http-nio-8081-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:16:44.771 [http-nio-8081-exec-2] DEBUG o.s.security.web.FilterChainProxy - Securing GET /api/projects
+2026-02-10 12:16:44.822 [http-nio-8081-exec-2] DEBUG org.hibernate.SQL - 
+    select
+        ru1_0."roleName",
+        ru1_0."userId",
+        ru1_0."createdAt",
+        ru1_0."default",
+        ru1_0."updatedAt" 
+    from
+        "rolesUsers" ru1_0 
+    where
+        ru1_0."userId"=?
+2026-02-10 12:16:44.836 [http-nio-8081-exec-2] DEBUG o.s.security.web.FilterChainProxy - Secured GET /api/projects
+2026-02-10 12:16:44.838 [http-nio-8081-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/api/projects", parameters={}
+2026-02-10 12:16:44.842 [http-nio-8081-exec-2] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.example.ddoplus.project.controller.ProjectController#getProjects(Long, String, Long, Long)
+2026-02-10 12:16:44.847 [http-nio-8081-exec-2] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorizing method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.project.controller.ProjectController.getProjects(java.lang.Long,java.lang.String,java.lang.Long,java.lang.Long); target is of class [com.example.ddoplus.project.controller.ProjectController]
+2026-02-10 12:16:44.848 [http-nio-8081-exec-2] DEBUG o.s.s.a.m.AuthorizationManagerBeforeMethodInterceptor - Authorized method invocation ReflectiveMethodInvocation: public org.springframework.http.ResponseEntity com.example.ddoplus.project.controller.ProjectController.getProjects(java.lang.Long,java.lang.String,java.lang.Long,java.lang.Long); target is of class [com.example.ddoplus.project.controller.ProjectController]
+2026-02-10 12:16:44.854 [http-nio-8081-exec-2] DEBUG org.hibernate.SQL - 
+    SELECT
+        p.id,
+        p.name,
+        p."purchaseOrder",
+        p."sowEndDate",
+        p."FK_WTT_Customer_ID",
+        p."FK_WTT_BusinessUnit_ID",
+        p."locationCity",
+        p."locationCountry",
+        p."POC_name",
+        p."POC_email",
+        p."projectType",
+        p."FK_WTT_PaymentTerm_ID",
+        p."FK_WTT_Currency_ID",
+        p."projectStatus",
+        p."isActive",
+        p."createdById",
+        p."updatedById",
+        p."createdAt",
+        p."updatedAt" 
+    FROM
+        "WTT_Project" p 
+    WHERE
+        (
+            ? IS NULL 
+            OR p.id = ?
+        ) 
+        AND (
+            ? IS NULL 
+            OR p."projectStatus" = ?
+        ) 
+        AND (
+            ? IS NULL 
+            OR p."FK_WTT_Customer_ID" = ?
+        ) 
+        AND (
+            ? IS NULL 
+            OR p."FK_WTT_BusinessUnit_ID" = ?
+        )
+2026-02-10 12:16:44.887 [http-nio-8081-exec-2] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2026-02-10 12:16:44.889 [http-nio-8081-exec-2] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [[com.example.ddoplus.project.dto.ProjectResponseDTO@3446ab37, com.example.ddoplus.project.dto.Projec (truncated)...]
+2026-02-10 12:16:44.899 [http-nio-8081-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2026-02-10 12:17:00.015 [spring-session-1] ERROR o.s.s.s.TaskUtils$LoggingErrorHandler - Unexpected error occurred in scheduled task
+org.springframework.jdbc.BadSqlGrammarException: PreparedStatementCallback; bad SQL grammar [DELETE FROM SPRING_SESSION
+WHERE EXPIRY_TIME < ?
+]
+	at org.springframework.jdbc.support.SQLErrorCodeSQLExceptionTranslator.doTranslate(SQLErrorCodeSQLExceptionTranslator.java:246)
+	at org.springframework.jdbc.support.AbstractFallbackSQLExceptionTranslator.translate(AbstractFallbackSQLExceptionTranslator.java:107)
+	at org.springframework.jdbc.core.JdbcTemplate.translateException(JdbcTemplate.java:1556)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:677)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:972)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1016)
+	at org.springframework.jdbc.core.JdbcTemplate.update(JdbcTemplate.java:1026)
+	at org.springframework.session.jdbc.JdbcIndexedSessionRepository.lambda$cleanUpExpiredSessions$8(JdbcIndexedSessionRepository.java:649)
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
+	at org.springframework.session.jdbc.JdbcIndexedSessionRepository.cleanUpExpiredSessions(JdbcIndexedSessionRepository.java:648)
+	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54)
+	at org.springframework.scheduling.concurrent.ReschedulingRunnable.run(ReschedulingRunnable.java:96)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+Caused by: org.postgresql.util.PSQLException: ERROR: relation "spring_session" does not exist
+  Position: 13
+	at org.postgresql.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2736)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2421)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:372)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:525)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:435)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:196)
+	at org.postgresql.jdbc.PgPreparedStatement.executeUpdate(PgPreparedStatement.java:157)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeUpdate(ProxyPreparedStatement.java:61)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeUpdate(HikariProxyPreparedStatement.java)
+	at org.springframework.jdbc.core.JdbcTemplate.lambda$update$2(JdbcTemplate.java:977)
+	at org.springframework.jdbc.core.JdbcTemplate.execute(JdbcTemplate.java:658)
+	... 14 common frames omitted
